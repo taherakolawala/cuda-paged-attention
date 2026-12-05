@@ -10,19 +10,19 @@ Rather than implement a full LLM, we will generate reproducible Q, K, and V tens
 
 | Version | Implementation | Owner | Hypothesis |
 |---|---|---|---|
-| V0 | Double-precision CPU reference | Pranav | Establish reference outputs for correctness. |
+| V0 | Double-precision CPU reference | Taher | Establish reference outputs for correctness. |
 | V1 | Naive CUDA attention with contiguous KV caching | Taher | Establish a fair GPU performance baseline using separate score, softmax, and weighted-value kernels. |
 | V2 | Optimization 1: Memory coalescing | Taher | Improve effective memory bandwidth through better KV layout and thread mapping. |
-| V3 | Optimization 2: Tiling and kernel fusion | Taher | Reduce intermediate global memory traffic and kernel launches using tiled attention and online softmax. |
+| V3 | Optimization 2: Tiling and kernel fusion | Pranav | Reduce intermediate global memory traffic and kernel launches using tiled attention and online softmax. |
 | V4 | Optimization 3: Thread coarsening | Kartik | Improve per-thread work efficiency while balancing register usage and occupancy. |
 | V5 | Optimization 4: PagedAttention | Kartik | Reduce wasted KV cache capacity through block-based allocation and block-table indexing. |
 
 ## Work Distribution
 
-- **Pranav:** SLURM scripts, seeded input/matrix generation, CPU reference, and automated correctness checks.
-- **Taher:** Naive GPU baseline, memory coalescing, tiling and kernel fusion, and CUDA timing infrastructure.
+- **Pranav:** SLURM scripts, tiling and kernel fusion, and automated correctness checks.
+- **Taher:** CPU reference, seeded input generation, naive GPU baseline, memory coalescing, and CUDA timing infrastructure.
 - **Kartik:** Thread coarsening, PagedAttention, KV cache block allocator and block table.
-- **Everyone:** Test and profile their implementations, maintain optimization logs, review each other's code, and collaborate on the Makefile, README, final report, contribution statement, and individual AI disclosures.
+- **Everyone:** Test and profile their implementations, maintain optimization logs, review each other's code, and collaborate on the Makefile, README, final report, and contribution statement,
 
 ## Verification and Benchmarking
 
