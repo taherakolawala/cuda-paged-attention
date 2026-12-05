@@ -1,0 +1,5 @@
+bench_v1
+bench_v2
+bandwidth
+*.o
+*.ncu-rep

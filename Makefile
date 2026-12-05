@@ -1,0 +1,26 @@
+NVCC   ?= nvcc
+ARCH   ?= sm_89
+FLAGS  := -O3 -std=c++17 -arch=$(ARCH) -Iinclude -lineinfo
+COMMON := src/cpu_reference.cpp src/inputs.cpp src/timing.cu
+HDRS   := $(wildcard include/*.h) bench/report.h
+BINS   := bench_v1 bench_v2 bandwidth
+
+all: $(BINS)
+
+bench_v1: bench/bench_v1.cu src/v1_naive.cu $(COMMON) $(HDRS)
+	$(NVCC) $(FLAGS) $(filter %.cu %.cpp,$^) -o $@
+
+bench_v2: bench/bench_v2.cu src/v1_naive.cu src/v2_coalesced.cu $(COMMON) $(HDRS)
+	$(NVCC) $(FLAGS) $(filter %.cu %.cpp,$^) -o $@
+
+bandwidth: bench/bandwidth.cu src/timing.cu $(HDRS)
+	$(NVCC) $(FLAGS) $(filter %.cu %.cpp,$^) -o $@
+
+regs:
+	$(NVCC) $(FLAGS) -Xptxas -v -c src/v1_naive.cu -o /dev/null
+	$(NVCC) $(FLAGS) -Xptxas -v -c src/v2_coalesced.cu -o /dev/null
+
+clean:
+	rm -f $(BINS)
+
+.PHONY: all regs clean
