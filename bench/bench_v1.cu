@@ -8,16 +8,7 @@
 #include "inputs.h"
 #include "timing.h"
 #include "v1_naive.h"
-
-static void report(const char* phase, const TimingStats& s, double flops, double bytes, FILE* raw,
-                   int B, int H, int L, int D, unsigned seed) {
-  double sec = s.median * 1e-3;
-  printf("%-12s median %9.4f ms  min %9.4f  max %9.4f  std %8.4f  %8.2f GFLOP/s  %8.2f GB/s\n", phase,
-         s.median, s.min, s.max, s.stddev, flops / sec * 1e-9, bytes / sec * 1e-9);
-  if (raw)
-    for (size_t i = 0; i < s.ms.size(); i++)
-      fprintf(raw, "v1,%s,%d,%d,%d,%d,%u,%zu,%.6f\n", phase, B, H, L, D, seed, i, s.ms[i]);
-}
+#include "report.h"
 
 int main(int argc, char** argv) {
   if (argc < 6) {
@@ -77,21 +68,16 @@ int main(int argc, char** argv) {
     cpu_attention(q.data(), k.data(), v.data(), lens.data(), ref.data(), B, H, L, D);
   }, 1, cpu_reps);
 
-  double num = 0.0, den = 0.0;
-  for (size_t i = 0; i < nq; i++) {
-    num += (out[i] - ref[i]) * (out[i] - ref[i]);
-    den += ref[i] * ref[i];
-  }
-  double err = std::sqrt(num / den);
+  double err = rel_l2(out.data(), ref.data(), nq);
 
   printf("v1 B=%d H=%d L_max=%d D=%d seed=%u tokens=%zu reps=%d warmup=%d rel_l2=%.3e %s\n", B, H, L, D,
          seed, tokens, reps, warmup, err, err < 1e-4 ? "PASS" : "FAIL");
-  report("sdp", t_sdp, 2.0 * H * D * tokens, 4.0 * (H * D * tokens + nq + ns), raw, B, H, L, D, seed);
-  report("softmax", t_smx, 0.0, 4.0 * 2.0 * ns, raw, B, H, L, D, seed);
-  report("wsum", t_ws, 2.0 * H * D * tokens, 4.0 * (H * D * tokens + (double)H * tokens + nq), raw, B, H, L, D, seed);
-  report("kernels", t_kern, flops, kernel_bytes, raw, B, H, L, D, seed);
-  report("end_to_end", t_e2e, flops, e2e_bytes, raw, B, H, L, D, seed);
-  report("cpu_ref", t_cpu, flops, kernel_bytes, raw, B, H, L, D, seed);
+  report("v1", "sdp", t_sdp, 2.0 * H * D * tokens, 4.0 * (H * D * tokens + nq + ns), raw, B, H, L, D, seed);
+  report("v1", "softmax", t_smx, 0.0, 4.0 * 2.0 * ns, raw, B, H, L, D, seed);
+  report("v1", "wsum", t_ws, 2.0 * H * D * tokens, 4.0 * (H * D * tokens + (double)H * tokens + nq), raw, B, H, L, D, seed);
+  report("v1", "kernels", t_kern, flops, kernel_bytes, raw, B, H, L, D, seed);
+  report("v1", "end_to_end", t_e2e, flops, e2e_bytes, raw, B, H, L, D, seed);
+  report("v1", "cpu_ref", t_cpu, flops, kernel_bytes, raw, B, H, L, D, seed);
   printf("speedup vs cpu: kernels %.1fx  end_to_end %.1fx\n", t_cpu.median / t_kern.median,
          t_cpu.median / t_e2e.median);
 
