@@ -1,0 +1,503 @@
+[2320116] bench_v2@127.0.0.1
+  scaled_dot_product_kt(const float *, const float *, const int *, float *, int, int, int, int, float) (2000, 1, 1)x(256, 1, 1), Device 0, CC 8.9, Invocations 1
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- ------------ ------------ ------------
+    Metric Name             Metric Unit      Minimum      Maximum      Average
+    ----------------------- ----------- ------------ ------------ ------------
+    DRAM Frequency                  Ghz         6.24         6.24         6.24
+    SM Frequency                    Ghz         2.04         2.04         2.04
+    Elapsed Cycles                cycle 1,013,285.00 1,013,285.00 1,013,285.00
+    Memory Throughput                 %        95.29        95.29        95.29
+    DRAM Throughput                   %        95.29        95.29        95.29
+    Duration                         us       497.22       497.22       497.22
+    L1/TEX Cache Throughput           %         6.48         6.48         6.48
+    L2 Cache Throughput               %        15.93        15.93        15.93
+    SM Active Cycles              cycle   977,989.64   977,989.64   977,989.64
+    Compute (SM) Throughput           %         6.35         6.35         6.35
+    ----------------------- ----------- ------------ ------------ ------------
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------- ---------- ----------
+    Metric Name                          Metric Unit    Minimum    Maximum    Average
+    -------------------------------- --------------- ---------- ---------- ----------
+    Block Size                                           256.00     256.00     256.00
+    Grid Size                                          2,000.00   2,000.00   2,000.00
+    Registers Per Thread             register/thread      40.00      40.00      40.00
+    Shared Memory Configuration Size           Kbyte      16.38      16.38      16.38
+    Driver Shared Memory Per Block       Kbyte/block       1.02       1.02       1.02
+    Dynamic Shared Memory Per Block       byte/block       0.00       0.00       0.00
+    Static Shared Memory Per Block        byte/block       0.00       0.00       0.00
+    # SMs                                         SM      58.00      58.00      58.00
+    Stack Size                                         1,024.00   1,024.00   1,024.00
+    Threads                                   thread 512,000.00 512,000.00 512,000.00
+    # TPCs                                                29.00      29.00      29.00
+    Uses Green Context                                     0.00       0.00       0.00
+    Waves Per SM                                           5.75       5.75       5.75
+    -------------------------------- --------------- ---------- ---------- ----------
+
+    Section: Memory Workload Analysis
+    --------------------------------------- ----------- ------- ------- -------
+    Metric Name                             Metric Unit Minimum Maximum Average
+    --------------------------------------- ----------- ------- ------- -------
+    Local Memory Spilling Requests                         0.00    0.00    0.00
+    Local Memory Spilling Request Overhead            %    0.00    0.00    0.00
+    L2 Sector Promotion Misses                        %    0.00    0.00    0.00
+    Shared Memory Spilling Requests                        0.00    0.00    0.00
+    Shared Memory Spilling Request Overhead           %    0.00    0.00    0.00
+    Memory Throughput                           Gbyte/s  285.59  285.59  285.59
+    Mem Busy                                          %   14.83   14.83   14.83
+    Max Bandwidth                                     %   95.29   95.29   95.29
+    L1/TEX Hit Rate                                   %   20.48   20.48   20.48
+    L2 Persisting Size                            Mbyte    9.44    9.44    9.44
+    L2 Compression Success Rate                       %    0.00    0.00    0.00
+    L2 Compression Ratio                                   0.00    0.00    0.00
+    L2 Compression Input Sectors                 sector    0.00    0.00    0.00
+    L2 Hit Rate                                       %    2.29    2.29    2.29
+    Mem Pipes Busy                                    %    6.35    6.35    6.35
+    --------------------------------------- ----------- ------- ------- -------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------- ------- -------
+    Metric Name                     Metric Unit Minimum Maximum Average
+    ------------------------------- ----------- ------- ------- -------
+    Block Limit SM                        block   24.00   24.00   24.00
+    Block Limit Registers                 block    6.00    6.00    6.00
+    Block Limit Shared Mem                block   16.00   16.00   16.00
+    Block Limit Warps                     block    6.00    6.00    6.00
+    Theoretical Active Warps per SM        warp   48.00   48.00   48.00
+    Theoretical Occupancy                     %  100.00  100.00  100.00
+    Achieved Occupancy                        %   79.87   79.87   79.87
+    Achieved Active Warps Per SM           warp   38.34   38.34   38.34
+    ------------------------------- ----------- ------- ------- -------
+
+  scaled_dot_product_naive(const float *, const float *, const int *, float *, int, int, int, int, float) (2000, 1, 1)x(256, 1, 1), Device 0, CC 8.9, Invocations 1
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- ------------ ------------ ------------
+    Metric Name             Metric Unit      Minimum      Maximum      Average
+    ----------------------- ----------- ------------ ------------ ------------
+    DRAM Frequency                  Ghz         6.24         6.24         6.24
+    SM Frequency                    Ghz         2.03         2.03         2.03
+    Elapsed Cycles                cycle 1,415,707.00 1,415,707.00 1,415,707.00
+    Memory Throughput                 %        90.70        90.70        90.70
+    DRAM Throughput                   %        90.70        90.70        90.70
+    Duration                         us       695.39       695.39       695.39
+    L1/TEX Cache Throughput           %        36.57        36.57        36.57
+    L2 Cache Throughput               %        23.10        23.10        23.10
+    SM Active Cycles              cycle 1,312,110.26 1,312,110.26 1,312,110.26
+    Compute (SM) Throughput           %         4.62         4.62         4.62
+    ----------------------- ----------- ------------ ------------ ------------
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------- ---------- ----------
+    Metric Name                          Metric Unit    Minimum    Maximum    Average
+    -------------------------------- --------------- ---------- ---------- ----------
+    Block Size                                           256.00     256.00     256.00
+    Grid Size                                          2,000.00   2,000.00   2,000.00
+    Registers Per Thread             register/thread      40.00      40.00      40.00
+    Shared Memory Configuration Size           Kbyte      16.38      16.38      16.38
+    Driver Shared Memory Per Block       Kbyte/block       1.02       1.02       1.02
+    Dynamic Shared Memory Per Block       byte/block       0.00       0.00       0.00
+    Static Shared Memory Per Block        byte/block       0.00       0.00       0.00
+    # SMs                                         SM      58.00      58.00      58.00
+    Stack Size                                         1,024.00   1,024.00   1,024.00
+    Threads                                   thread 512,000.00 512,000.00 512,000.00
+    # TPCs                                                29.00      29.00      29.00
+    Uses Green Context                                     0.00       0.00       0.00
+    Waves Per SM                                           5.75       5.75       5.75
+    -------------------------------- --------------- ---------- ---------- ----------
+
+    Section: Memory Workload Analysis
+    --------------------------------------- ----------- ------- ------- -------
+    Metric Name                             Metric Unit Minimum Maximum Average
+    --------------------------------------- ----------- ------- ------- -------
+    Local Memory Spilling Requests                         0.00    0.00    0.00
+    Local Memory Spilling Request Overhead            %    0.00    0.00    0.00
+    L2 Sector Promotion Misses                        %    0.00    0.00    0.00
+    Shared Memory Spilling Requests                        0.00    0.00    0.00
+    Shared Memory Spilling Request Overhead           %    0.00    0.00    0.00
+    Memory Throughput                           Gbyte/s  271.83  271.83  271.83
+    Mem Busy                                          %   35.00   35.00   35.00
+    Max Bandwidth                                     %   90.70   90.70   90.70
+    L1/TEX Hit Rate                                   %   81.68   81.68   81.68
+    L2 Persisting Size                            Mbyte    9.44    9.44    9.44
+    L2 Compression Success Rate                       %    0.00    0.00    0.00
+    L2 Compression Ratio                                   0.00    0.00    0.00
+    L2 Compression Input Sectors                 sector    0.00    0.00    0.00
+    L2 Hit Rate                                       %   34.29   34.29   34.29
+    Mem Pipes Busy                                    %    4.62    4.62    4.62
+    --------------------------------------- ----------- ------- ------- -------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------- ------- -------
+    Metric Name                     Metric Unit Minimum Maximum Average
+    ------------------------------- ----------- ------- ------- -------
+    Block Limit SM                        block   24.00   24.00   24.00
+    Block Limit Registers                 block    6.00    6.00    6.00
+    Block Limit Shared Mem                block   16.00   16.00   16.00
+    Block Limit Warps                     block    6.00    6.00    6.00
+    Theoretical Active Warps per SM        warp   48.00   48.00   48.00
+    Theoretical Occupancy                     %  100.00  100.00  100.00
+    Achieved Occupancy                        %   75.83   75.83   75.83
+    Achieved Active Warps Per SM           warp   36.40   36.40   36.40
+    ------------------------------- ----------- ------- ------- -------
+
+  scaled_dot_product_warp(const float *, const float *, const int *, float *, int, int, int, int, float) (64000, 1, 1)x(256, 1, 1), Device 0, CC 8.9, Invocations 1
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- ---------- ---------- ----------
+    Metric Name             Metric Unit    Minimum    Maximum    Average
+    ----------------------- ----------- ---------- ---------- ----------
+    DRAM Frequency                  Ghz       6.24       6.24       6.24
+    SM Frequency                    Ghz       2.03       2.03       2.03
+    Elapsed Cycles                cycle 864,819.00 864,819.00 864,819.00
+    Memory Throughput                 %      94.19      94.19      94.19
+    DRAM Throughput                   %      94.19      94.19      94.19
+    Duration                         us     426.02     426.02     426.02
+    L1/TEX Cache Throughput           %      17.56      17.56      17.56
+    L2 Cache Throughput               %      18.46      18.46      18.46
+    SM Active Cycles              cycle 836,851.50 836,851.50 836,851.50
+    Compute (SM) Throughput           %      29.98      29.98      29.98
+    ----------------------- ----------- ---------- ---------- ----------
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ------------- ------------- -------------
+    Metric Name                          Metric Unit       Minimum       Maximum       Average
+    -------------------------------- --------------- ------------- ------------- -------------
+    Block Size                                              256.00        256.00        256.00
+    Grid Size                                            64,000.00     64,000.00     64,000.00
+    Registers Per Thread             register/thread         39.00         39.00         39.00
+    Shared Memory Configuration Size           Kbyte         16.38         16.38         16.38
+    Driver Shared Memory Per Block       Kbyte/block          1.02          1.02          1.02
+    Dynamic Shared Memory Per Block       byte/block          0.00          0.00          0.00
+    Static Shared Memory Per Block        byte/block          0.00          0.00          0.00
+    # SMs                                         SM         58.00         58.00         58.00
+    Stack Size                                            1,024.00      1,024.00      1,024.00
+    Threads                                   thread 16,384,000.00 16,384,000.00 16,384,000.00
+    # TPCs                                                   29.00         29.00         29.00
+    Uses Green Context                                        0.00          0.00          0.00
+    Waves Per SM                                            183.91        183.91        183.91
+    -------------------------------- --------------- ------------- ------------- -------------
+
+    Section: Memory Workload Analysis
+    --------------------------------------- ----------- ------- ------- -------
+    Metric Name                             Metric Unit Minimum Maximum Average
+    --------------------------------------- ----------- ------- ------- -------
+    Local Memory Spilling Requests                         0.00    0.00    0.00
+    Local Memory Spilling Request Overhead            %    0.00    0.00    0.00
+    L2 Sector Promotion Misses                        %    0.00    0.00    0.00
+    Shared Memory Spilling Requests                        0.00    0.00    0.00
+    Shared Memory Spilling Request Overhead           %    0.00    0.00    0.00
+    Memory Throughput                           Gbyte/s  282.30  282.30  282.30
+    Mem Busy                                          %   10.66   10.66   10.66
+    Max Bandwidth                                     %   94.19   94.19   94.19
+    L1/TEX Hit Rate                                   %   51.59   51.59   51.59
+    L2 Persisting Size                            Mbyte    9.44    9.44    9.44
+    L2 Compression Success Rate                       %    0.00    0.00    0.00
+    L2 Compression Ratio                                   0.00    0.00    0.00
+    L2 Compression Input Sectors                 sector    0.00    0.00    0.00
+    L2 Hit Rate                                       %   13.49   13.49   13.49
+    Mem Pipes Busy                                    %   17.55   17.55   17.55
+    --------------------------------------- ----------- ------- ------- -------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------- ------- -------
+    Metric Name                     Metric Unit Minimum Maximum Average
+    ------------------------------- ----------- ------- ------- -------
+    Block Limit SM                        block   24.00   24.00   24.00
+    Block Limit Registers                 block    6.00    6.00    6.00
+    Block Limit Shared Mem                block   16.00   16.00   16.00
+    Block Limit Warps                     block    6.00    6.00    6.00
+    Theoretical Active Warps per SM        warp   48.00   48.00   48.00
+    Theoretical Occupancy                     %  100.00  100.00  100.00
+    Achieved Occupancy                        %   85.23   85.23   85.23
+    Achieved Active Warps Per SM           warp   40.91   40.91   40.91
+    ------------------------------- ----------- ------- ------- -------
+
+  softmax_block(float *, const int *, int, int) (512, 1, 1)x(256, 1, 1), Device 0, CC 8.9, Invocations 1
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- --------- --------- ---------
+    Metric Name             Metric Unit   Minimum   Maximum   Average
+    ----------------------- ----------- --------- --------- ---------
+    DRAM Frequency                  Ghz      6.18      6.18      6.18
+    SM Frequency                    Ghz      1.99      1.99      1.99
+    Elapsed Cycles                cycle 16,101.00 16,101.00 16,101.00
+    Memory Throughput                 %     41.35     41.35     41.35
+    DRAM Throughput                   %     41.35     41.35     41.35
+    Duration                         us      8.06      8.06      8.06
+    L1/TEX Cache Throughput           %     41.42     41.42     41.42
+    L2 Cache Throughput               %     18.76     18.76     18.76
+    SM Active Cycles              cycle 11,689.10 11,689.10 11,689.10
+    Compute (SM) Throughput           %     31.54     31.54     31.54
+    ----------------------- ----------- --------- --------- ---------
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------- ---------- ----------
+    Metric Name                          Metric Unit    Minimum    Maximum    Average
+    -------------------------------- --------------- ---------- ---------- ----------
+    Block Size                                           256.00     256.00     256.00
+    Grid Size                                            512.00     512.00     512.00
+    Registers Per Thread             register/thread      21.00      21.00      21.00
+    Shared Memory Configuration Size           Kbyte      16.38      16.38      16.38
+    Driver Shared Memory Per Block       Kbyte/block       1.02       1.02       1.02
+    Dynamic Shared Memory Per Block       byte/block       0.00       0.00       0.00
+    Static Shared Memory Per Block        byte/block     128.00     128.00     128.00
+    # SMs                                         SM      58.00      58.00      58.00
+    Stack Size                                         1,024.00   1,024.00   1,024.00
+    Threads                                   thread 131,072.00 131,072.00 131,072.00
+    # TPCs                                                29.00      29.00      29.00
+    Uses Green Context                                     0.00       0.00       0.00
+    Waves Per SM                                           1.47       1.47       1.47
+    -------------------------------- --------------- ---------- ---------- ----------
+
+    Section: Memory Workload Analysis
+    --------------------------------------- ----------- ------- ------- -------
+    Metric Name                             Metric Unit Minimum Maximum Average
+    --------------------------------------- ----------- ------- ------- -------
+    Local Memory Spilling Requests                         0.00    0.00    0.00
+    Local Memory Spilling Request Overhead            %    0.00    0.00    0.00
+    L2 Sector Promotion Misses                        %    0.00    0.00    0.00
+    Shared Memory Spilling Requests                        0.00    0.00    0.00
+    Shared Memory Spilling Request Overhead           %    0.00    0.00    0.00
+    Memory Throughput                           Gbyte/s  122.65  122.65  122.65
+    Mem Busy                                          %   17.14   17.14   17.14
+    Max Bandwidth                                     %   41.35   41.35   41.35
+    L1/TEX Hit Rate                                   %   75.50   75.50   75.50
+    L2 Persisting Size                            Mbyte    9.44    9.44    9.44
+    L2 Compression Success Rate                       %    0.00    0.00    0.00
+    L2 Compression Ratio                                   0.00    0.00    0.00
+    L2 Compression Input Sectors                 sector    0.00    0.00    0.00
+    L2 Hit Rate                                       %   67.54   67.54   67.54
+    Mem Pipes Busy                                    %   31.54   31.54   31.54
+    --------------------------------------- ----------- ------- ------- -------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------- ------- -------
+    Metric Name                     Metric Unit Minimum Maximum Average
+    ------------------------------- ----------- ------- ------- -------
+    Block Limit SM                        block   24.00   24.00   24.00
+    Block Limit Registers                 block   10.00   10.00   10.00
+    Block Limit Shared Mem                block   14.00   14.00   14.00
+    Block Limit Warps                     block    6.00    6.00    6.00
+    Theoretical Active Warps per SM        warp   48.00   48.00   48.00
+    Theoretical Occupancy                     %  100.00  100.00  100.00
+    Achieved Occupancy                        %   80.44   80.44   80.44
+    Achieved Active Warps Per SM           warp   38.61   38.61   38.61
+    ------------------------------- ----------- ------- ------- -------
+
+  softmax_naive(float *, int, int, int) (2, 1, 1)x(256, 1, 1), Device 0, CC 8.9, Invocations 1
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- ------------ ------------ ------------
+    Metric Name             Metric Unit      Minimum      Maximum      Average
+    ----------------------- ----------- ------------ ------------ ------------
+    DRAM Frequency                  Ghz         6.24         6.24         6.24
+    SM Frequency                    Ghz         2.04         2.04         2.04
+    Elapsed Cycles                cycle 1,291,956.00 1,291,956.00 1,291,956.00
+    Memory Throughput                 %         8.29         8.29         8.29
+    DRAM Throughput                   %         2.10         2.10         2.10
+    Duration                         us       633.38       633.38       633.38
+    L1/TEX Cache Throughput           %        43.38        43.38        43.38
+    L2 Cache Throughput               %         8.29         8.29         8.29
+    SM Active Cycles              cycle    44,581.50    44,581.50    44,581.50
+    Compute (SM) Throughput           %         0.34         0.34         0.34
+    ----------------------- ----------- ------------ ------------ ------------
+
+    Section: Launch Statistics
+    -------------------------------- --------------- -------- -------- --------
+    Metric Name                          Metric Unit  Minimum  Maximum  Average
+    -------------------------------- --------------- -------- -------- --------
+    Block Size                                         256.00   256.00   256.00
+    Grid Size                                            2.00     2.00     2.00
+    Registers Per Thread             register/thread    40.00    40.00    40.00
+    Shared Memory Configuration Size           Kbyte    16.38    16.38    16.38
+    Driver Shared Memory Per Block       Kbyte/block     1.02     1.02     1.02
+    Dynamic Shared Memory Per Block       byte/block     0.00     0.00     0.00
+    Static Shared Memory Per Block        byte/block     0.00     0.00     0.00
+    # SMs                                         SM    58.00    58.00    58.00
+    Stack Size                                       1,024.00 1,024.00 1,024.00
+    Threads                                   thread   512.00   512.00   512.00
+    # TPCs                                              29.00    29.00    29.00
+    Uses Green Context                                   0.00     0.00     0.00
+    Waves Per SM                                         0.01     0.01     0.01
+    -------------------------------- --------------- -------- -------- --------
+
+    Section: Memory Workload Analysis
+    --------------------------------------- ----------- ------- ------- -------
+    Metric Name                             Metric Unit Minimum Maximum Average
+    --------------------------------------- ----------- ------- ------- -------
+    Local Memory Spilling Requests                         0.00    0.00    0.00
+    Local Memory Spilling Request Overhead            %    0.00    0.00    0.00
+    L2 Sector Promotion Misses                        %    0.00    0.00    0.00
+    Shared Memory Spilling Requests                        0.00    0.00    0.00
+    Shared Memory Spilling Request Overhead           %    0.00    0.00    0.00
+    Memory Throughput                           Gbyte/s    6.30    6.30    6.30
+    Mem Busy                                          %    4.51    4.51    4.51
+    Max Bandwidth                                     %    8.29    8.29    8.29
+    L1/TEX Hit Rate                                   %   91.93   91.93   91.93
+    L2 Persisting Size                            Mbyte    9.44    9.44    9.44
+    L2 Compression Success Rate                       %    0.00    0.00    0.00
+    L2 Compression Ratio                                   0.00    0.00    0.00
+    L2 Compression Input Sectors                 sector    0.00    0.00    0.00
+    L2 Hit Rate                                       %   94.59   94.59   94.59
+    Mem Pipes Busy                                    %    0.34    0.34    0.34
+    --------------------------------------- ----------- ------- ------- -------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------- ------- -------
+    Metric Name                     Metric Unit Minimum Maximum Average
+    ------------------------------- ----------- ------- ------- -------
+    Block Limit SM                        block   24.00   24.00   24.00
+    Block Limit Registers                 block    6.00    6.00    6.00
+    Block Limit Shared Mem                block   16.00   16.00   16.00
+    Block Limit Warps                     block    6.00    6.00    6.00
+    Theoretical Active Warps per SM        warp   48.00   48.00   48.00
+    Theoretical Occupancy                     %  100.00  100.00  100.00
+    Achieved Occupancy                        %   16.64   16.64   16.64
+    Achieved Active Warps Per SM           warp    7.99    7.99    7.99
+    ------------------------------- ----------- ------- ------- -------
+
+  transpose_k(const float *, float *, int, int) (4, 32, 512)x(32, 8, 1), Device 0, CC 8.9, Invocations 1
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- ------------ ------------ ------------
+    Metric Name             Metric Unit      Minimum      Maximum      Average
+    ----------------------- ----------- ------------ ------------ ------------
+    DRAM Frequency                  Ghz         6.24         6.24         6.24
+    SM Frequency                    Ghz         2.04         2.04         2.04
+    Elapsed Cycles                cycle 4,325,094.00 4,325,094.00 4,325,094.00
+    Memory Throughput                 %        90.75        90.75        90.75
+    DRAM Throughput                   %        90.75        90.75        90.75
+    Duration                         ms         2.12         2.12         2.12
+    L1/TEX Cache Throughput           %         7.89         7.89         7.89
+    L2 Cache Throughput               %        21.23        21.23        21.23
+    SM Active Cycles              cycle 4,318,301.21 4,318,301.21 4,318,301.21
+    Compute (SM) Throughput           %         9.58         9.58         9.58
+    ----------------------- ----------- ------------ ------------ ------------
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ------------- ------------- -------------
+    Metric Name                          Metric Unit       Minimum       Maximum       Average
+    -------------------------------- --------------- ------------- ------------- -------------
+    Block Size                                              256.00        256.00        256.00
+    Grid Size                                            65,536.00     65,536.00     65,536.00
+    Registers Per Thread             register/thread         16.00         16.00         16.00
+    Shared Memory Configuration Size           Kbyte         65.54         65.54         65.54
+    Driver Shared Memory Per Block       Kbyte/block          1.02          1.02          1.02
+    Dynamic Shared Memory Per Block       byte/block          0.00          0.00          0.00
+    Static Shared Memory Per Block       Kbyte/block          4.22          4.22          4.22
+    # SMs                                         SM         58.00         58.00         58.00
+    Stack Size                                            1,024.00      1,024.00      1,024.00
+    Threads                                   thread 16,777,216.00 16,777,216.00 16,777,216.00
+    # TPCs                                                   29.00         29.00         29.00
+    Uses Green Context                                        0.00          0.00          0.00
+    Waves Per SM                                            188.32        188.32        188.32
+    -------------------------------- --------------- ------------- ------------- -------------
+
+    Section: Memory Workload Analysis
+    --------------------------------------- ----------- ------- ------- -------
+    Metric Name                             Metric Unit Minimum Maximum Average
+    --------------------------------------- ----------- ------- ------- -------
+    Local Memory Spilling Requests                         0.00    0.00    0.00
+    Local Memory Spilling Request Overhead            %    0.00    0.00    0.00
+    L2 Sector Promotion Misses                        %    0.00    0.00    0.00
+    Shared Memory Spilling Requests                        0.00    0.00    0.00
+    Shared Memory Spilling Request Overhead           %    0.00    0.00    0.00
+    Memory Throughput                           Gbyte/s  272.02  272.02  272.02
+    Mem Busy                                          %   21.23   21.23   21.23
+    Max Bandwidth                                     %   90.75   90.75   90.75
+    L1/TEX Hit Rate                                   %    0.23    0.23    0.23
+    L2 Persisting Size                            Mbyte    9.44    9.44    9.44
+    L2 Compression Success Rate                       %    0.00    0.00    0.00
+    L2 Compression Ratio                                   0.00    0.00    0.00
+    L2 Compression Input Sectors                 sector    0.00    0.00    0.00
+    L2 Hit Rate                                       %   50.02   50.02   50.02
+    Mem Pipes Busy                                    %    7.87    7.87    7.87
+    --------------------------------------- ----------- ------- ------- -------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------- ------- -------
+    Metric Name                     Metric Unit Minimum Maximum Average
+    ------------------------------- ----------- ------- ------- -------
+    Block Limit SM                        block   24.00   24.00   24.00
+    Block Limit Registers                 block   16.00   16.00   16.00
+    Block Limit Shared Mem                block   12.00   12.00   12.00
+    Block Limit Warps                     block    6.00    6.00    6.00
+    Theoretical Active Warps per SM        warp   48.00   48.00   48.00
+    Theoretical Occupancy                     %  100.00  100.00  100.00
+    Achieved Occupancy                        %   98.69   98.69   98.69
+    Achieved Active Warps Per SM           warp   47.37   47.37   47.37
+    ------------------------------- ----------- ------- ------- -------
+
+  weighted_sum_naive(const float *, const float *, const int *, float *, int, int, int, int) (256, 1, 1)x(256, 1, 1), Device 0, CC 8.9, Invocations 2
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- ---------- ---------- ----------
+    Metric Name             Metric Unit    Minimum    Maximum    Average
+    ----------------------- ----------- ---------- ---------- ----------
+    DRAM Frequency                  Ghz       6.24       6.24       6.24
+    SM Frequency                    Ghz       2.03       2.04       2.04
+    Elapsed Cycles                cycle 890,592.00 891,446.00 891,019.00
+    Memory Throughput                 %      95.43      95.49      95.46
+    DRAM Throughput                   %      95.43      95.49      95.46
+    Duration                         us     436.80     437.89     437.34
+    L1/TEX Cache Throughput           %       7.65       7.67       7.66
+    L2 Cache Throughput               %      18.05      18.08      18.06
+    SM Active Cycles              cycle 760,160.57 761,853.16 761,006.86
+    Compute (SM) Throughput           %       6.68       6.70       6.69
+    ----------------------- ----------- ---------- ---------- ----------
+
+    Section: Launch Statistics
+    -------------------------------- --------------- --------- --------- ---------
+    Metric Name                          Metric Unit   Minimum   Maximum   Average
+    -------------------------------- --------------- --------- --------- ---------
+    Block Size                                          256.00    256.00    256.00
+    Grid Size                                           256.00    256.00    256.00
+    Registers Per Thread             register/thread     40.00     40.00     40.00
+    Shared Memory Configuration Size           Kbyte     16.38     16.38     16.38
+    Driver Shared Memory Per Block       Kbyte/block      1.02      1.02      1.02
+    Dynamic Shared Memory Per Block       byte/block      0.00      0.00      0.00
+    Static Shared Memory Per Block        byte/block      0.00      0.00      0.00
+    # SMs                                         SM     58.00     58.00     58.00
+    Stack Size                                        1,024.00  1,024.00  1,024.00
+    Threads                                   thread 65,536.00 65,536.00 65,536.00
+    # TPCs                                               29.00     29.00     29.00
+    Uses Green Context                                    0.00      0.00      0.00
+    Waves Per SM                                          0.74      0.74      0.74
+    -------------------------------- --------------- --------- --------- ---------
+
+    Section: Memory Workload Analysis
+    --------------------------------------- ----------- ------- ------- -------
+    Metric Name                             Metric Unit Minimum Maximum Average
+    --------------------------------------- ----------- ------- ------- -------
+    Local Memory Spilling Requests                         0.00    0.00    0.00
+    Local Memory Spilling Request Overhead            %    0.00    0.00    0.00
+    L2 Sector Promotion Misses                        %    0.00    0.00    0.00
+    Shared Memory Spilling Requests                        0.00    0.00    0.00
+    Shared Memory Spilling Request Overhead           %    0.00    0.00    0.00
+    Memory Throughput                           Gbyte/s  286.01  286.18  286.09
+    Mem Busy                                          %    9.10    9.12    9.11
+    Max Bandwidth                                     %   95.43   95.49   95.46
+    L1/TEX Hit Rate                                   %   19.37   19.37   19.37
+    L2 Persisting Size                            Mbyte    9.44    9.44    9.44
+    L2 Compression Success Rate                       %    0.00    0.00    0.00
+    L2 Compression Ratio                                   0.00    0.00    0.00
+    L2 Compression Input Sectors                 sector    0.00    0.00    0.00
+    L2 Hit Rate                                       %    0.38    0.38    0.38
+    Mem Pipes Busy                                    %    6.68    6.70    6.69
+    --------------------------------------- ----------- ------- ------- -------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------- ------- -------
+    Metric Name                     Metric Unit Minimum Maximum Average
+    ------------------------------- ----------- ------- ------- -------
+    Block Limit SM                        block   24.00   24.00   24.00
+    Block Limit Registers                 block    6.00    6.00    6.00
+    Block Limit Shared Mem                block   16.00   16.00   16.00
+    Block Limit Warps                     block    6.00    6.00    6.00
+    Theoretical Active Warps per SM        warp   48.00   48.00   48.00
+    Theoretical Occupancy                     %  100.00  100.00  100.00
+    Achieved Occupancy                        %   54.31   54.32   54.31
+    Achieved Active Warps Per SM           warp   26.07   26.07   26.07
+    ------------------------------- ----------- ------- ------- -------
+
+  Note: The shown averages are calculated as the arithmetic mean of the metric values after the evaluation of the    
+  metrics for each individual kernel launch.                                                                         
+  If aggregating across varying launch configurations (like shared memory, cache config settings), the arithmetic    
+  mean can be misleading and looking at the individual results is recommended instead.                               
+
