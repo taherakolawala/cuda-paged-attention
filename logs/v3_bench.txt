@@ -1,0 +1,146 @@
+make: 'bench_v3' is up to date.
+NVIDIA L4, 580.178.04
+B=3 H=4 L_max=37 D=65 seed=1 tokens=73 reps=20 warmup=5 rel_l2 v1=1.269e-07 v2=9.524e-08 v2kt=9.919e-08 v3=9.919e-08 PASS
+v1  sdp            median    0.0061 ms  min    0.0051  max    0.0071  std   0.0004      6.18 GFLOP/s     13.15 GB/s
+v2  sdp            median    0.0041 ms  min    0.0039  max    0.0082  std   0.0009      9.27 GFLOP/s     19.73 GB/s
+v2  sdp_kt         median    0.0051 ms  min    0.0051  max    0.0061  std   0.0004      7.41 GFLOP/s     15.78 GB/s
+v2  transpose_k    median    0.0041 ms  min    0.0041  max    0.0051  std   0.0004      0.00 GFLOP/s     56.37 GB/s
+v1  softmax        median    0.0051 ms  min    0.0050  max    0.0061  std   0.0004      0.00 GFLOP/s      0.69 GB/s
+v2  softmax        median    0.0041 ms  min    0.0040  max    0.0100  std   0.0013      0.00 GFLOP/s      0.57 GB/s
+v1  wsum           median    0.0051 ms  min    0.0041  max    0.0059  std   0.0003      7.41 GFLOP/s     15.67 GB/s
+v1  kernels        median    0.0131 ms  min    0.0123  max    0.0133  std   0.0005      5.80 GFLOP/s     12.08 GB/s
+v2  kernels        median    0.0102 ms  min    0.0092  max    0.0186  std   0.0020      7.44 GFLOP/s     15.49 GB/s
+v2  kernels_kt     median    0.0112 ms  min    0.0102  max    0.0113  std   0.0002      6.77 GFLOP/s     14.09 GB/s
+v2  e2e_pageable   median    0.0580 ms  min    0.0572  max    0.0638  std   0.0016      1.31 GFLOP/s      4.09 GB/s
+v2  e2e_pinned     median    0.0530 ms  min    0.0520  max    0.0543  std   0.0005      1.43 GFLOP/s      4.47 GB/s
+v0  cpu_ref        median    0.0236 ms  min    0.0228  max    0.0305  std   0.0022      3.22 GFLOP/s      6.71 GB/s
+v3  sdp_kt         median    0.0082 ms  min    0.0072  max    0.0082  std   0.0003      4.63 GFLOP/s      9.87 GB/s
+v3  kernels_kt     median    0.0135 ms  min    0.0133  max    0.0143  std   0.0004      5.63 GFLOP/s     11.72 GB/s
+speedup vs v1: sdp 1.50x  sdp_kt 1.20x  softmax 1.25x  kernels 1.28x  kernels_kt 1.17x
+speedup vs cpu: v2 kernels 2.3x  e2e pageable 0.4x  e2e pinned 0.4x
+B=3 H=4 L_max=37 D=65 seed=2 tokens=82 reps=20 warmup=5 rel_l2 v1=1.294e-07 v2=1.138e-07 v2kt=1.260e-07 v3=1.260e-07 PASS
+v1  sdp            median    0.0061 ms  min    0.0061  max    0.0071  std   0.0004      6.94 GFLOP/s     14.68 GB/s
+v2  sdp            median    0.0041 ms  min    0.0040  max    0.0051  std   0.0004     10.41 GFLOP/s     22.02 GB/s
+v2  sdp_kt         median    0.0052 ms  min    0.0051  max    0.0061  std   0.0005      8.15 GFLOP/s     17.24 GB/s
+v2  transpose_k    median    0.0041 ms  min    0.0041  max    0.0051  std   0.0004      0.00 GFLOP/s     56.37 GB/s
+v1  softmax        median    0.0051 ms  min    0.0049  max    0.0060  std   0.0003      0.00 GFLOP/s      0.69 GB/s
+v2  softmax        median    0.0041 ms  min    0.0031  max    0.0049  std   0.0004      0.00 GFLOP/s      0.64 GB/s
+v1  wsum           median    0.0051 ms  min    0.0041  max    0.0059  std   0.0005      8.43 GFLOP/s     17.74 GB/s
+v1  kernels        median    0.0131 ms  min    0.0124  max    0.0134  std   0.0004      6.50 GFLOP/s     13.48 GB/s
+v2  kernels        median    0.0101 ms  min    0.0092  max    0.0104  std   0.0005      8.46 GFLOP/s     17.54 GB/s
+v2  kernels_kt     median    0.0111 ms  min    0.0102  max    0.0113  std   0.0004      7.67 GFLOP/s     15.90 GB/s
+v2  e2e_pageable   median    0.0579 ms  min    0.0567  max    0.0602  std   0.0008      1.47 GFLOP/s      4.10 GB/s
+v2  e2e_pinned     median    0.0530 ms  min    0.0522  max    0.0624  std   0.0021      1.61 GFLOP/s      4.47 GB/s
+v0  cpu_ref        median    0.0250 ms  min    0.0248  max    0.0251  std   0.0001      3.41 GFLOP/s      7.06 GB/s
+v3  sdp_kt         median    0.0082 ms  min    0.0072  max    0.0082  std   0.0004      5.21 GFLOP/s     11.01 GB/s
+v3  kernels_kt     median    0.0133 ms  min    0.0133  max    0.0142  std   0.0003      6.41 GFLOP/s     13.28 GB/s
+speedup vs v1: sdp 1.50x  sdp_kt 1.17x  softmax 1.25x  kernels 1.30x  kernels_kt 1.18x
+speedup vs cpu: v2 kernels 2.5x  e2e pageable 0.4x  e2e pinned 0.5x
+B=8 H=8 L_max=512 D=128 seed=1 tokens=2206 reps=20 warmup=5 rel_l2 v1=3.322e-07 v2=2.576e-07 v2kt=2.719e-07 v3=2.719e-07 PASS
+v1  sdp            median    0.0476 ms  min    0.0471  max    0.0489  std   0.0006     94.95 GFLOP/s    193.33 GB/s
+v2  sdp            median    0.0147 ms  min    0.0143  max    0.0154  std   0.0005    307.26 GFLOP/s    625.65 GB/s
+v2  sdp_kt         median    0.0102 ms  min    0.0100  max    0.0111  std   0.0003    441.20 GFLOP/s    898.40 GB/s
+v2  transpose_k    median    0.0236 ms  min    0.0233  max    0.0246  std   0.0005      0.00 GFLOP/s   1424.70 GB/s
+v1  softmax        median    0.1137 ms  min    0.1134  max    0.1140  std   0.0001      0.00 GFLOP/s      2.31 GB/s
+v2  softmax        median    0.0042 ms  min    0.0041  max    0.0051  std   0.0004      0.00 GFLOP/s     33.42 GB/s
+v1  wsum           median    0.0163 ms  min    0.0154  max    0.0164  std   0.0005    277.10 GFLOP/s    560.55 GB/s
+v1  kernels        median    0.1740 ms  min    0.1731  max    0.1749  std   0.0006     51.92 GFLOP/s    104.23 GB/s
+v2  kernels        median    0.0317 ms  min    0.0316  max    0.0328  std   0.0003    284.65 GFLOP/s    571.35 GB/s
+v2  kernels_kt     median    0.0266 ms  min    0.0256  max    0.0287  std   0.0008    339.38 GFLOP/s    681.23 GB/s
+v2  e2e_pageable   median    1.5598 ms  min    1.5139  max    1.8600  std   0.0758      5.79 GFLOP/s     21.55 GB/s
+v2  e2e_pinned     median    1.3215 ms  min    1.3188  max    1.3279  std   0.0027      6.84 GFLOP/s     25.44 GB/s
+v0  cpu_ref        median    4.0778 ms  min    3.4098  max    4.2114  std   0.2326      2.22 GFLOP/s      4.45 GB/s
+v3  sdp_kt         median    0.0121 ms  min    0.0113  max    0.0123  std   0.0005    372.03 GFLOP/s    757.54 GB/s
+v3  kernels_kt     median    0.0287 ms  min    0.0276  max    0.0296  std   0.0004    315.14 GFLOP/s    632.57 GB/s
+speedup vs v1: sdp 3.24x  sdp_kt 4.65x  softmax 26.91x  kernels 5.48x  kernels_kt 6.54x
+speedup vs cpu: v2 kernels 128.5x  e2e pageable 2.6x  e2e pinned 3.1x
+B=16 H=32 L_max=1000 D=128 seed=1 tokens=6554 reps=20 warmup=5 rel_l2 v1=2.809e-07 v2=2.197e-07 v2kt=2.291e-07 v3=2.291e-07 PASS
+v1  sdp            median    0.6876 ms  min    0.6798  max    0.7014  std   0.0055     78.08 GFLOP/s    159.52 GB/s
+v2  sdp            median    0.4228 ms  min    0.4209  max    0.4239  std   0.0008    126.99 GFLOP/s    259.45 GB/s
+v2  sdp_kt         median    0.4977 ms  min    0.4966  max    0.4996  std   0.0009    107.88 GFLOP/s    220.41 GB/s
+v2  transpose_k    median    2.2970 ms  min    2.2835  max    2.3091  std   0.0067      0.00 GFLOP/s    228.25 GB/s
+v1  softmax        median    0.6446 ms  min    0.6359  max    0.6506  std   0.0044      0.00 GFLOP/s      6.35 GB/s
+v2  softmax        median    0.0072 ms  min    0.0071  max    0.0082  std   0.0004      0.00 GFLOP/s    231.49 GB/s
+v1  wsum           median    0.4291 ms  min    0.4277  max    0.4311  std   0.0009    125.14 GFLOP/s    252.84 GB/s
+v1  kernels        median    1.7603 ms  min    1.7471  max    1.7703  std   0.0059     61.00 GFLOP/s    122.30 GB/s
+v2  kernels        median    0.8581 ms  min    0.8569  max    0.8612  std   0.0012    125.14 GFLOP/s    250.88 GB/s
+v2  kernels_kt     median    0.9339 ms  min    0.9319  max    0.9360  std   0.0010    114.98 GFLOP/s    230.53 GB/s
+v2  e2e_pageable   median   26.8955 ms  min   25.9592  max   28.0558  std   0.5722      3.99 GFLOP/s     19.51 GB/s
+v2  e2e_pinned     median   20.4315 ms  min   20.4206  max   20.4581  std   0.0104      5.26 GFLOP/s     25.69 GB/s
+v0  cpu_ref        median   49.5561 ms  min   48.8653  max   50.8319  std   0.5434      2.17 GFLOP/s      4.34 GB/s
+v3  sdp_kt         median    0.5109 ms  min    0.5086  max    0.5130  std   0.0013    105.09 GFLOP/s    214.70 GB/s
+v3  kernels_kt     median    0.9497 ms  min    0.9472  max    0.9656  std   0.0039    113.06 GFLOP/s    226.68 GB/s
+speedup vs v1: sdp 1.63x  sdp_kt 1.38x  softmax 88.94x  kernels 2.05x  kernels_kt 1.88x
+speedup vs cpu: v2 kernels 57.8x  e2e pageable 1.8x  e2e pinned 2.4x
+B=32 H=32 L_max=2048 D=128 seed=1 tokens=32430 reps=20 warmup=5 rel_l2 v1=5.677e-07 v2=4.411e-07 v2kt=4.459e-07 v3=4.459e-07 PASS
+v1  sdp            median    3.3551 ms  min    3.3352  max    3.3718  std   0.0096     79.18 GFLOP/s    161.02 GB/s
+v2  sdp            median    2.0936 ms  min    2.0838  max    2.1000  std   0.0039    126.90 GFLOP/s    258.05 GB/s
+v2  sdp_kt         median    2.2026 ms  min    2.1985  max    2.2065  std   0.0020    120.62 GFLOP/s    245.28 GB/s
+v2  transpose_k    median    9.3134 ms  min    9.2867  max    9.3594  std   0.0169      0.00 GFLOP/s    230.58 GB/s
+v1  softmax        median    1.6562 ms  min    1.6433  max    1.6865  std   0.0111      0.00 GFLOP/s     10.13 GB/s
+v2  softmax        median    0.0132 ms  min    0.0123  max    0.0143  std   0.0005      0.00 GFLOP/s    627.42 GB/s
+v1  wsum           median    2.1738 ms  min    2.1675  max    2.1821  std   0.0037    122.21 GFLOP/s    246.57 GB/s
+v1  kernels        median    7.2125 ms  min    7.1660  max    7.2529  std   0.0209     73.67 GFLOP/s    147.48 GB/s
+v2  kernels        median    4.3017 ms  min    4.2967  max    4.3110  std   0.0035    123.52 GFLOP/s    247.28 GB/s
+v2  kernels_kt     median    4.4100 ms  min    4.4053  max    4.4175  std   0.0035    120.49 GFLOP/s    241.21 GB/s
+v2  e2e_pageable   median  107.8387 ms  min   94.5086  max  155.5783  std  13.7801      4.93 GFLOP/s     19.92 GB/s
+v2  e2e_pinned     median   84.2932 ms  min   84.2733  max   84.3061  std   0.0080      6.30 GFLOP/s     25.49 GB/s
+v0  cpu_ref        median  290.8548 ms  min  256.1348  max  376.8545  std  46.5035      1.83 GFLOP/s      3.66 GB/s
+v3  sdp_kt         median    2.1292 ms  min    2.1260  max    2.1380  std   0.0036    124.77 GFLOP/s    253.73 GB/s
+v3  kernels_kt     median    4.3366 ms  min    4.3295  max    4.3469  std   0.0040    122.52 GFLOP/s    245.29 GB/s
+speedup vs v1: sdp 1.60x  sdp_kt 1.52x  softmax 125.17x  kernels 1.68x  kernels_kt 1.64x
+speedup vs cpu: v2 kernels 67.6x  e2e pageable 2.7x  e2e pinned 3.5x
+B=32 H=32 L_max=4096 D=128 seed=1 tokens=71342 reps=20 warmup=5 rel_l2 v1=6.625e-07 v2=5.132e-07 v2kt=5.189e-07 v3=5.189e-07 PASS
+v1  sdp            median    7.3216 ms  min    7.3073  max    7.3411  std   0.0088     79.82 GFLOP/s    162.01 GB/s
+v2  sdp            median    4.6633 ms  min    4.6541  max    4.6756  std   0.0046    125.33 GFLOP/s    254.36 GB/s
+v2  sdp_kt         median    4.8189 ms  min    4.8128  max    4.8272  std   0.0030    121.28 GFLOP/s    246.15 GB/s
+v2  transpose_k    median   18.5990 ms  min   18.5241  max   18.6798  std   0.0379      0.00 GFLOP/s    230.92 GB/s
+v1  softmax        median    3.3183 ms  min    3.2809  max    3.4509  std   0.0406      0.00 GFLOP/s     10.11 GB/s
+v2  softmax        median    0.0225 ms  min    0.0215  max    0.0233  std   0.0005      0.00 GFLOP/s    810.70 GB/s
+v1  wsum           median    4.7645 ms  min    4.7585  max    4.7740  std   0.0046    122.66 GFLOP/s    247.35 GB/s
+v1  kernels        median   15.4540 ms  min   15.4141  max   15.5750  std   0.0455     75.64 GFLOP/s    151.34 GB/s
+v2  kernels        median    9.4787 ms  min    9.4679  max    9.4976  std   0.0082    123.32 GFLOP/s    246.74 GB/s
+v2  kernels_kt     median    9.6564 ms  min    9.6464  max    9.6705  std   0.0067    121.05 GFLOP/s    242.20 GB/s
+v2  e2e_pageable   median  190.5320 ms  min  188.4140  max  191.7973  std   0.7993      6.13 GFLOP/s     22.55 GB/s
+v2  e2e_pinned     median  169.4979 ms  min  169.3798  max  169.5813  std   0.0602      6.90 GFLOP/s     25.35 GB/s
+v0  cpu_ref        median  549.1847 ms  min  534.8227  max  589.4085  std  15.8434      2.13 GFLOP/s      4.26 GB/s
+v3  sdp_kt         median    4.6540 ms  min    4.6479  max    4.6796  std   0.0076    125.58 GFLOP/s    254.87 GB/s
+v3  kernels_kt     median    9.4991 ms  min    9.4802  max    9.5210  std   0.0112    123.05 GFLOP/s    246.21 GB/s
+speedup vs v1: sdp 1.57x  sdp_kt 1.52x  softmax 147.30x  kernels 1.63x  kernels_kt 1.60x
+speedup vs cpu: v2 kernels 57.9x  e2e pageable 2.9x  e2e pinned 3.2x
+B=32 H=32 L_max=2048 D=64 seed=1 tokens=32430 reps=20 warmup=5 rel_l2 v1=5.651e-07 v2=4.377e-07 v2kt=4.396e-07 v3=4.396e-07 PASS
+v1  sdp            median    1.6818 ms  min    1.6700  max    1.6924  std   0.0055     78.98 GFLOP/s    163.11 GB/s
+v2  sdp            median    1.1806 ms  min    1.1786  max    1.2462  std   0.0240    112.51 GFLOP/s    232.35 GB/s
+v2  sdp_kt         median    1.1141 ms  min    1.1131  max    1.1151  std   0.0005    119.23 GFLOP/s    246.22 GB/s
+v2  transpose_k    median    4.6602 ms  min    4.6313  max    4.6735  std   0.0115      0.00 GFLOP/s    230.41 GB/s
+v1  softmax        median    1.6666 ms  min    1.6548  max    1.6906  std   0.0091      0.00 GFLOP/s     10.07 GB/s
+v2  softmax        median    0.0133 ms  min    0.0130  max    0.0143  std   0.0003      0.00 GFLOP/s    623.65 GB/s
+v1  wsum           median    1.0711 ms  min    1.0701  max    1.0742  std   0.0011    124.02 GFLOP/s    252.15 GB/s
+v1  kernels        median    4.4369 ms  min    4.4227  max    4.4585  std   0.0105     59.88 GFLOP/s    119.87 GB/s
+v2  kernels        median    2.2917 ms  min    2.2546  max    2.3214  std   0.0228    115.92 GFLOP/s    232.08 GB/s
+v2  kernels_kt     median    2.2180 ms  min    2.2149  max    2.2231  std   0.0021    119.78 GFLOP/s    239.79 GB/s
+v2  e2e_pageable   median   53.0843 ms  min   52.3891  max   54.0187  std   0.3860      5.00 GFLOP/s     20.24 GB/s
+v2  e2e_pinned     median   42.2830 ms  min   42.2665  max   42.4920  std   0.0799      6.28 GFLOP/s     25.41 GB/s
+v0  cpu_ref        median   94.7543 ms  min   84.8441  max   95.1431  std   4.1903      2.80 GFLOP/s      5.61 GB/s
+v3  sdp_kt         median    1.0864 ms  min    1.0852  max    1.0883  std   0.0008    122.27 GFLOP/s    252.50 GB/s
+v3  kernels_kt     median    2.1883 ms  min    2.1852  max    2.1913  std   0.0016    121.41 GFLOP/s    243.05 GB/s
+speedup vs v1: sdp 1.42x  sdp_kt 1.51x  softmax 125.19x  kernels 1.94x  kernels_kt 2.00x
+speedup vs cpu: v2 kernels 41.3x  e2e pageable 1.8x  e2e pinned 2.2x
+B=32 H=32 L_max=2048 D=256 seed=1 tokens=32430 reps=20 warmup=5 rel_l2 v1=5.744e-07 v2=4.416e-07 v2kt=4.546e-07 v3=4.546e-07 PASS
+v1  sdp            median    9.1643 ms  min    9.1064  max    9.2037  std   0.0273     57.98 GFLOP/s    116.99 GB/s
+v2  sdp            median    4.1656 ms  min    4.1626  max    4.1687  std   0.0022    127.55 GFLOP/s    257.37 GB/s
+v2  sdp_kt         median    4.3863 ms  min    4.3786  max    4.4419  std   0.0130    121.13 GFLOP/s    244.42 GB/s
+v2  transpose_k    median   18.8235 ms  min   18.7761  max   18.8549  std   0.0208      0.00 GFLOP/s    228.17 GB/s
+v1  softmax        median    1.6665 ms  min    1.6456  max    1.6947  std   0.0116      0.00 GFLOP/s     10.07 GB/s
+v2  softmax        median    0.0133 ms  min    0.0131  max    0.0142  std   0.0003      0.00 GFLOP/s    623.65 GB/s
+v1  wsum           median    4.3730 ms  min    4.3663  max    4.3868  std   0.0044    121.50 GFLOP/s    244.20 GB/s
+v1  kernels        median   15.2672 ms  min   15.1982  max   15.3508  std   0.0367     69.60 GFLOP/s    139.35 GB/s
+v2  kernels        median    8.5775 ms  min    8.5709  max    8.5851  std   0.0032    123.89 GFLOP/s    248.02 GB/s
+v2  kernels_kt     median    8.7962 ms  min    8.7879  max    8.8074  std   0.0052    120.81 GFLOP/s    241.86 GB/s
+v2  e2e_pageable   median  194.1821 ms  min  188.8549  max  200.7500  std   3.6374      5.47 GFLOP/s     22.13 GB/s
+v2  e2e_pinned     median  168.8055 ms  min  168.6192  max  168.9109  std   0.0849      6.30 GFLOP/s     25.46 GB/s
+v0  cpu_ref        median  530.9672 ms  min  524.4342  max  543.2111  std   5.4887      2.00 GFLOP/s      4.01 GB/s
+v3  sdp_kt         median    4.2194 ms  min    4.2116  max    4.2322  std   0.0058    125.93 GFLOP/s    254.09 GB/s
+v3  kernels_kt     median    8.6312 ms  min    8.6168  max    8.6518  std   0.0084    123.12 GFLOP/s    246.48 GB/s
+speedup vs v1: sdp 2.20x  sdp_kt 2.09x  softmax 125.19x  kernels 1.78x  kernels_kt 1.74x
+speedup vs cpu: v2 kernels 61.9x  e2e pageable 2.7x  e2e pinned 3.1x
