@@ -24,6 +24,22 @@ Rather than implement a full LLM, we will generate reproducible Q, K, and V tens
 - **Kartik:** Thread coarsening, PagedAttention, KV cache block allocator and block table.
 - **Everyone:** Test and profile their implementations, maintain optimization logs, review each other's code, and collaborate on the Makefile, README, final report, and contribution statement,
 
+## Build and Run
+
+Tested on HiPerGator, NVIDIA L4, driver 580.178.04, `module load cuda/12.9.1`.
+Flags: `-O3 -std=c++17 -arch=sm_89 -lineinfo`.
+
+```
+module load cuda/12.9.1
+make                 # bench_v1, bench_v2, bandwidth
+make regs            # per-kernel register / shared memory usage
+srun --gpus=1 --cpus-per-task=4 --mem=32gb --time=00:30:00 --account=eel4930 --qos=eel4930 bash scripts/bench_v2.sh
+srun --gpus=1 --cpus-per-task=4 --mem=32gb --time=00:15:00 --account=eel4930 --qos=eel4930 bash scripts/profile.sh
+```
+
+`./bench_v2 B H L_max D seed [reps=20] [warmup=5] [raw.csv]` verifies V1 and V2 against the CPU reference and prints per-kernel
+and end-to-end timings. Raw logs are in `logs/`.
+
 ## Verification and Benchmarking
 
 - Use FP32 GPU computations and a double-precision CPU reference; state compiler flags and justify the numerical error tolerance.
