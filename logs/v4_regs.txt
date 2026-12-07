@@ -1,0 +1,58 @@
+nvcc -O3 -std=c++17 -arch=sm_89 -Iinclude -lineinfo -Xptxas -v -c src/v1_naive.cu -o /dev/null
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z18weighted_sum_naivePKfS0_PKiPfiiii' for 'sm_89'
+ptxas info    : Function properties for _Z18weighted_sum_naivePKfS0_PKiPfiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 400 bytes cmem[0]
+ptxas info    : Compile time = 11.841 ms
+ptxas info    : Compiling entry function '_Z13softmax_naivePfiii' for 'sm_89'
+ptxas info    : Function properties for _Z13softmax_naivePfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 372 bytes cmem[0]
+ptxas info    : Compile time = 11.712 ms
+ptxas info    : Compiling entry function '_Z24scaled_dot_product_naivePKfS0_PKiPfiiiif' for 'sm_89'
+ptxas info    : Function properties for _Z24scaled_dot_product_naivePKfS0_PKiPfiiiif
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 404 bytes cmem[0]
+ptxas info    : Compile time = 10.551 ms
+nvcc -O3 -std=c++17 -arch=sm_89 -Iinclude -lineinfo -Xptxas -v -c src/v2_coalesced.cu -o /dev/null
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z13softmax_blockPfPKiii' for 'sm_89'
+ptxas info    : Function properties for _Z13softmax_blockPfPKiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 21 registers, used 1 barriers, 128 bytes smem, 376 bytes cmem[0]
+ptxas info    : Compile time = 9.156 ms
+ptxas info    : Compiling entry function '_Z21scaled_dot_product_ktPKfS0_PKiPfiiiif' for 'sm_89'
+ptxas info    : Function properties for _Z21scaled_dot_product_ktPKfS0_PKiPfiiiif
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 404 bytes cmem[0]
+ptxas info    : Compile time = 11.723 ms
+ptxas info    : Compiling entry function '_Z11transpose_kPKfPfii' for 'sm_89'
+ptxas info    : Function properties for _Z11transpose_kPKfPfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 15 registers, used 1 barriers, 4224 bytes smem, 376 bytes cmem[0]
+ptxas info    : Compile time = 2.735 ms
+ptxas info    : Compiling entry function '_Z23scaled_dot_product_warpPKfS0_PKiPfiiiif' for 'sm_89'
+ptxas info    : Function properties for _Z23scaled_dot_product_warpPKfS0_PKiPfiiiif
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 39 registers, used 0 barriers, 404 bytes cmem[0]
+ptxas info    : Compile time = 11.788 ms
+nvcc -O3 -std=c++17 -arch=sm_89 -Iinclude -lineinfo -Xptxas -v -c src/v3_coarsened.cu -o /dev/null
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN48_GLOBAL__N__ed7c9335_15_v3_coarsened_cu_4ce95e7c28scaled_dot_product_coarsenedEPKfS1_PKiPfiiiif' for 'sm_89'
+ptxas info    : Function properties for _ZN48_GLOBAL__N__ed7c9335_15_v3_coarsened_cu_4ce95e7c28scaled_dot_product_coarsenedEPKfS1_PKiPfiiiif
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 404 bytes cmem[0]
+ptxas info    : Compile time = 24.285 ms
+nvcc -O3 -std=c++17 -arch=sm_89 -Iinclude -lineinfo -Xptxas -v -c src/v4_paged_attn.cu -o /dev/null
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__8f49316d_16_v4_paged_attn_cu_8284a76118weighted_sum_pagedEPKfS1_PKiS3_Pfiiiiii' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__8f49316d_16_v4_paged_attn_cu_8284a76118weighted_sum_pagedEPKfS1_PKiS3_Pfiiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 0 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 16.177 ms
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__8f49316d_16_v4_paged_attn_cu_8284a76124scaled_dot_product_pagedEPKfS1_PKiS3_Pfiiiiiif' for 'sm_89'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__8f49316d_16_v4_paged_attn_cu_8284a76124scaled_dot_product_pagedEPKfS1_PKiS3_Pfiiiiiif
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 420 bytes cmem[0]
+ptxas info    : Compile time = 26.562 ms
