@@ -6,3 +6,4 @@ bench_v4
 bandwidth
 *.o
 *.ncu-rep
+bench_v5

@@ -6,16 +6,16 @@ We will implement and optimize the decoding attention component of an LLM infere
 
 Rather than implement a full LLM, we will generate reproducible Q, K, and V tensors that simulate multiple requests with varying context lengths. Each implementation will compute scaled dot-product attention using the same logical inputs and be verified against a double-precision CPU reference.
 
-## Implementation Plan
+## Implementation
 
-| Version | Implementation | Owner | Hypothesis |
+| Version | Implementation | Owner | Source |
 |---|---|---|---|
-| V0 | Double-precision CPU reference | Taher | Establish reference outputs for correctness. |
-| V1 | Naive CUDA attention with contiguous KV caching | Taher | Establish a fair GPU performance baseline using separate score, softmax, and weighted-value kernels. |
-| V2 | Optimization 1: Memory coalescing | Taher | Improve effective memory bandwidth through better KV layout and thread mapping. |
-| V3 | Optimization 2: Tiling and kernel fusion | Pranav | Reduce intermediate global memory traffic and kernel launches using tiled attention and online softmax. |
-| V4 | Optimization 3: Thread coarsening | Kartik | Improve per-thread work efficiency while balancing register usage and occupancy. |
-| V5 | Optimization 4: PagedAttention | Kartik | Reduce wasted KV cache capacity through block-based allocation and block-table indexing. |
+| V0 | Double-precision CPU reference | Taher | `src/cpu_reference.cpp` |
+| V1 | Naive CUDA attention: separate score, softmax, and weighted-sum kernels | Taher | `src/v1_naive.cu` |
+| V2 | Memory coalescing: warp-per-token scores, block softmax, tiled K transpose | Taher | `src/v2_coalesced.cu` |
+| V3 | Thread coarsening (2 scores per thread) | Kartik | `src/v3_coarsened.cu` |
+| V4 | PagedAttention: block table, page allocator, paged score and weighted-sum kernels | Kartik | `src/v4_paged_attn.cu`, `src/paged_cache.cpp` |
+| V5 | Tiling and kernel fusion: one kernel per (b, h, split) streams 32-token tiles, keeps scores in shared memory, online softmax, split-KV combine. Contiguous (`v5`) and paged (`v5p`) variants | Pranav | `src/v5_fused.cu` |
 
 ## Work Distribution
 
@@ -27,18 +27,29 @@ Rather than implement a full LLM, we will generate reproducible Q, K, and V tens
 ## Build and Run
 
 Tested on HiPerGator, NVIDIA L4, driver 580.178.04, `module load cuda/12.9.1`.
-Flags: `-O3 -std=c++17 -arch=sm_89 -lineinfo`.
+Precision: FP32 on the GPU, FP64 CPU reference. Flags: `-O3 -std=c++17 -arch=sm_89 -lineinfo`.
 
 ```
 module load cuda/12.9.1
-make                 # bench_v1, bench_v2, bandwidth
+make                 # bench_v1 .. bench_v5, bandwidth
 make regs            # per-kernel register / shared memory usage
-srun --gpus=1 --cpus-per-task=4 --mem=32gb --time=00:30:00 --account=eel4930 --qos=eel4930 bash scripts/bench_v2.sh
-srun --gpus=1 --cpus-per-task=4 --mem=32gb --time=00:15:00 --account=eel4930 --qos=eel4930 bash scripts/profile.sh
+bash slurm/all.sh    # submits verify, then bench, sanitizer, and profile jobs
 ```
 
-`./bench_v2 B H L_max D seed [reps=20] [warmup=5] [raw.csv]` verifies V1 and V2 against the CPU reference and prints per-kernel
-and end-to-end timings. Raw logs are in `logs/`.
+| Job | Output |
+|---|---|
+| `slurm/verify.sbatch` | `logs/v5_verify.txt`: 4 sizes (2 ragged) x 2 seeds, plus `bug=1` runs that must FAIL |
+| `slurm/bench.sbatch` | `logs/v5_bench.txt`, `logs/v5_raw.csv`: size, page-size, and split sweeps |
+| `slurm/sanitizer.sbatch` | `logs/v5_sanitizer.txt`: memcheck, racecheck, initcheck, synccheck on a ragged size |
+| `slurm/profile.sbatch` | `logs/ncu_summary_v5.txt`: Nsight Compute for V1, V2, V4, V5 kernels |
+
+`./bench_v5 B H L_max D seed page_size [reps=20] [warmup=5] [raw.csv|-] [splits=0] [bug=0]`
+verifies V1, V2, V4, V5, and V5p against the CPU reference (relative L2 < 1e-4) and prints median, min, max,
+and std over `reps` CUDA-event timings after `warmup` runs. `splits=0` picks the split count from occupancy.
+`bug=1` drops the last token of every split and exits 0 only if the check catches it.
+
+`conda run -n claude python scripts/collect.py` turns every `logs/*_raw.csv` into `logs/summary.csv`
+(median, IQR, speedup vs V1 and CPU). Older per-version scripts are in `scripts/`.
 
 ## Verification and Benchmarking
 
