@@ -19,7 +19,7 @@ bench_v3: bench/bench_v3.cu src/v1_naive.cu src/v2_coalesced.cu src/v3_coarsened
 bench_v4: bench/bench_v4.cu src/v1_naive.cu src/v2_coalesced.cu src/v3_coarsened.cu src/v4_paged_attn.cu src/paged_cache.cpp $(COMMON) $(HDRS)
 	$(NVCC) $(FLAGS) $(filter %.cu %.cpp,$^) -o $@
 
-bench_v5: bench/bench_v5.cu src/v1_naive.cu src/v2_coalesced.cu src/v4_paged_attn.cu src/v5_fused.cu src/paged_cache.cpp $(COMMON) $(HDRS)
+bench_v5: bench/bench_v5.cu src/v1_naive.cu src/v2_coalesced.cu src/v3_coarsened.cu src/v4_paged_attn.cu src/v5_fused.cu src/paged_cache.cpp $(COMMON) $(HDRS)
 	$(NVCC) $(FLAGS) $(filter %.cu %.cpp,$^) -o $@
 
 bandwidth: bench/bandwidth.cu src/timing.cu $(HDRS)
