@@ -8,9 +8,10 @@
 #SBATCH --time=01:00:00
 #SBATCH --output=logs/slurm-%x-%j.out
 
-source "$SLURM_SUBMIT_DIR/slurm/env.sh"
-raw=logs/v5_raw.csv
-log=logs/v5_bench.txt
+source "$SLURM_SUBMIT_DIR/slurm/env.sh" "$@"
+make bandwidth
+raw="$run_dir/v5_raw.csv"
+log="$run_dir/v5_bench.txt"
 echo "version,phase,B,H,L_max,D,seed,rep,ms" > "$raw"
 : > "$log"
 

@@ -114,6 +114,11 @@ int main(int argc, char** argv) {
     v2_softmax(ds, dlens, B, H, L);
     v1_weighted_sum(ds, dv, dlens, dout, B, H, L, D);
   };
+  auto v2kt_kernels = [&] {
+    v2_scaled_dot_product_kt(dq, dkt, dlens, ds, B, H, L, D, scale);
+    v2_softmax(ds, dlens, B, H, L);
+    v1_weighted_sum(ds, dv, dlens, dout, B, H, L, D);
+  };
   auto v3_kernels = [&] {
     v3_scaled_dot_product_kt(dq, dkt, dlens, ds, B, H, L, D, scale);
     v2_softmax(ds, dlens, B, H, L);
@@ -158,20 +163,23 @@ int main(int argc, char** argv) {
   }
 
   double err_v1 = check(v1_kernels), err_v2 = check(v2_kernels);
+  double err_v2kt = check(v2kt_kernels);
   double err_v3 = check(v3_kernels), err_v4 = check(v4_kernels);
   double err_v5 = check([&] { v5_kernel(false); });
   double err_v5p = check([&] { v5p_kernel(false); });
-  bool pass = passes(err_v1) && passes(err_v2) && passes(err_v3) && passes(err_v4) && passes(err_v5) &&
-              passes(err_v5p);
+  bool pass = passes(err_v1) && passes(err_v2) && passes(err_v2kt) && passes(err_v3) &&
+              passes(err_v4) && passes(err_v5) && passes(err_v5p);
 
   printf("B=%d H=%d L_max=%d D=%d seed=%u P=%d splits=%d tokens=%zu reps=%d warmup=%d "
-         "rel_l2 v1=%.3e v2=%.3e v3=%.3e v4=%.3e v5=%.3e v5p=%.3e %s\n",
-         B, H, L, D, seed, P, splits, tokens, reps, warmup, err_v1, err_v2, err_v3, err_v4, err_v5, err_v5p,
-         pass ? "PASS" : "FAIL");
+         "rel_l2 v1=%.3e v2=%.3e v2_kt=%.3e v3=%.3e v4=%.3e v5=%.3e v5p=%.3e %s\n",
+         B, H, L, D, seed, P, splits, tokens, reps, warmup, err_v1, err_v2, err_v2kt,
+         err_v3, err_v4, err_v5, err_v5p, pass ? "PASS" : "FAIL");
 
   TimingStats t1 = time_gpu(v1_kernels, warmup, reps);
   TimingStats t2 = time_gpu(v2_kernels, warmup, reps);
+  TimingStats t2kt = time_gpu(v2kt_kernels, warmup, reps);
   TimingStats t3 = time_gpu(v3_kernels, warmup, reps);
+  CHECK(cudaFree(dkt));
   TimingStats t4 = time_gpu(v4_kernels, warmup, reps);
   TimingStats t5 = time_gpu([&] { v5_kernel(false); }, warmup, reps);
   TimingStats t5p = time_gpu([&] { v5p_kernel(false); }, warmup, reps);
@@ -189,12 +197,16 @@ int main(int argc, char** argv) {
   report("v0", "cpu_ref", t_cpu, flops, kernel_bytes, raw, B, H, L, D, seed);
   report("v1", "kernels", t1, flops, kernel_bytes, raw, B, H, L, D, seed);
   report("v2", "kernels", t2, flops, kernel_bytes, raw, B, H, L, D, seed);
+  report("v2", "kernels_kt", t2kt, flops, kernel_bytes, raw, B, H, L, D, seed);
   report("v3", "kernels_kt", t3, flops, kernel_bytes, raw, B, H, L, D, seed);
   report("v4", paged, t4, flops, kernel_bytes, raw, B, H, L, D, seed);
   report("v5", fused, t5, flops, kernel_bytes, raw, B, H, L, D, seed);
   report("v5p", fused_paged, t5p, flops, kernel_bytes, raw, B, H, L, D, seed);
   report("v5", "e2e_pinned", t5_e2e, flops, e2e_bytes, raw, B, H, L, D, seed);
 
+  printf("speedup v3 vs v1: %.2fx  v3 vs v2: %.2fx  v4 vs v3: %.2fx\n",
+       t1.median / t3.median, t2.median / t3.median, t3.median / t4.median);
+  printf("speedup v3 vs v2 (both pretransposed K): %.2fx\n", t2kt.median / t3.median);
   printf("speedup v5 vs v1: %.2fx  v5 vs v2: %.2fx  v5 vs v3: %.2fx  v5p vs v1: %.2fx  v5p vs v4: %.2fx\n",
          t1.median / t5.median, t2.median / t5.median, t3.median / t5.median, t1.median / t5p.median,
          t4.median / t5p.median);
@@ -205,7 +217,7 @@ int main(int argc, char** argv) {
 
   if (raw) fclose(raw);
   v5_free(ws);
-  cudaFree(dq); cudaFree(dk); cudaFree(dkt); cudaFree(dv); cudaFree(ds); cudaFree(dout); cudaFree(dlens);
+  cudaFree(dq); cudaFree(dk); cudaFree(dv); cudaFree(ds); cudaFree(dout); cudaFree(dlens);
   cudaFree(dk_paged); cudaFree(dv_paged); cudaFree(dtable);
   cudaFreeHost(hq); cudaFreeHost(hk); cudaFreeHost(hv); cudaFreeHost(hout); cudaFreeHost(hlens);
   return pass ? 0 : 1;

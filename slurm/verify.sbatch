@@ -8,8 +8,8 @@
 #SBATCH --time=00:30:00
 #SBATCH --output=logs/slurm-%x-%j.out
 
-source "$SLURM_SUBMIT_DIR/slurm/env.sh"
-log=logs/v5_verify.txt
+source "$SLURM_SUBMIT_DIR/slurm/env.sh" "$@"
+log="$run_dir/v5_verify.txt"
 : > "$log"
 status=0
 

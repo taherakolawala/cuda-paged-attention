@@ -1,0 +1,152 @@
+== compute-sanitizer memcheck splits=1
+========= COMPUTE-SANITIZER
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=3 H=4 L_max=37 D=65 seed=1 P=8 splits=1 tokens=73 reps=1 warmup=0 rel_l2 v1=1.269e-07 v2=9.524e-08 v2_kt=9.919e-08 v3=9.919e-08 v4=9.919e-08 v5=1.081e-07 v5p=1.148e-07 PASS
+v0  cpu_ref        median    0.0177 ms  min    0.0177  max    0.0177  std   0.0000      4.29 GFLOP/s      8.94 GB/s
+v1  kernels        median    0.6635 ms  min    0.6635  max    0.6635  std   0.0000      0.11 GFLOP/s      0.24 GB/s
+v2  kernels        median    0.2294 ms  min    0.2294  max    0.2294  std   0.0000      0.33 GFLOP/s      0.69 GB/s
+v2  kernels_kt     median    0.4495 ms  min    0.4495  max    0.4495  std   0.0000      0.17 GFLOP/s      0.35 GB/s
+v3  kernels_kt     median    0.6472 ms  min    0.6472  max    0.6472  std   0.0000      0.12 GFLOP/s      0.24 GB/s
+v4  kernels_p8     median    0.6944 ms  min    0.6944  max    0.6944  std   0.0000      0.11 GFLOP/s      0.23 GB/s
+v5  fused_s1       median    0.2150 ms  min    0.2150  max    0.2150  std   0.0000      0.35 GFLOP/s      0.74 GB/s
+v5p fused_p8_s1    median    0.2417 ms  min    0.2417  max    0.2417  std   0.0000      0.31 GFLOP/s      0.65 GB/s
+v5  e2e_pinned     median    0.2771 ms  min    0.2771  max    0.2771  std   0.0000      0.27 GFLOP/s      0.86 GB/s
+speedup v3 vs v1: 1.03x  v3 vs v2: 0.35x  v4 vs v3: 0.93x
+speedup v3 vs v2 (both pretransposed K): 0.69x
+speedup v5 vs v1: 3.09x  v5 vs v2: 1.07x  v5 vs v3: 3.01x  v5p vs v1: 2.74x  v5p vs v4: 2.87x
+speedup vs cpu: v5 kernel 0.08x  v5 e2e pinned 0.06x
+v5 theoretical occupancy 100%  arithmetic intensity 0.480 FLOP/byte
+========= ERROR SUMMARY: 0 errors
+== compute-sanitizer racecheck splits=1
+========= COMPUTE-SANITIZER
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=3 H=4 L_max=37 D=65 seed=1 P=8 splits=1 tokens=73 reps=1 warmup=0 rel_l2 v1=1.269e-07 v2=9.524e-08 v2_kt=9.919e-08 v3=9.919e-08 v4=9.919e-08 v5=1.081e-07 v5p=1.148e-07 PASS
+v0  cpu_ref        median    0.0176 ms  min    0.0176  max    0.0176  std   0.0000      4.32 GFLOP/s      8.99 GB/s
+v1  kernels        median    5.0248 ms  min    5.0248  max    5.0248  std   0.0000      0.02 GFLOP/s      0.03 GB/s
+v2  kernels        median   10.2175 ms  min   10.2175  max   10.2175  std   0.0000      0.01 GFLOP/s      0.02 GB/s
+v2  kernels_kt     median   10.3168 ms  min   10.3168  max   10.3168  std   0.0000      0.01 GFLOP/s      0.02 GB/s
+v3  kernels_kt     median   10.1601 ms  min   10.1601  max   10.1601  std   0.0000      0.01 GFLOP/s      0.02 GB/s
+v4  kernels_p8     median   10.1499 ms  min   10.1499  max   10.1499  std   0.0000      0.01 GFLOP/s      0.02 GB/s
+v5  fused_s1       median    7.1854 ms  min    7.1854  max    7.1854  std   0.0000      0.01 GFLOP/s      0.02 GB/s
+v5p fused_p8_s1    median   11.8314 ms  min   11.8314  max   11.8314  std   0.0000      0.01 GFLOP/s      0.01 GB/s
+v5  e2e_pinned     median    7.7812 ms  min    7.7812  max    7.7812  std   0.0000      0.01 GFLOP/s      0.03 GB/s
+speedup v3 vs v1: 0.49x  v3 vs v2: 1.01x  v4 vs v3: 1.00x
+speedup v3 vs v2 (both pretransposed K): 1.02x
+speedup v5 vs v1: 0.70x  v5 vs v2: 1.42x  v5 vs v3: 1.41x  v5p vs v1: 0.42x  v5p vs v4: 0.86x
+speedup vs cpu: v5 kernel 0.00x  v5 e2e pinned 0.00x
+v5 theoretical occupancy 100%  arithmetic intensity 0.480 FLOP/byte
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+== compute-sanitizer initcheck splits=1
+========= COMPUTE-SANITIZER
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=3 H=4 L_max=37 D=65 seed=1 P=8 splits=1 tokens=73 reps=1 warmup=0 rel_l2 v1=1.269e-07 v2=9.524e-08 v2_kt=9.919e-08 v3=9.919e-08 v4=9.919e-08 v5=1.081e-07 v5p=1.148e-07 PASS
+v0  cpu_ref        median    0.0172 ms  min    0.0172  max    0.0172  std   0.0000      4.42 GFLOP/s      9.20 GB/s
+v1  kernels        median    0.5712 ms  min    0.5712  max    0.5712  std   0.0000      0.13 GFLOP/s      0.28 GB/s
+v2  kernels        median    0.1690 ms  min    0.1690  max    0.1690  std   0.0000      0.45 GFLOP/s      0.94 GB/s
+v2  kernels_kt     median    0.3593 ms  min    0.3593  max    0.3593  std   0.0000      0.21 GFLOP/s      0.44 GB/s
+v3  kernels_kt     median    0.4956 ms  min    0.4956  max    0.4956  std   0.0000      0.15 GFLOP/s      0.32 GB/s
+v4  kernels_p8     median    0.5642 ms  min    0.5642  max    0.5642  std   0.0000      0.13 GFLOP/s      0.28 GB/s
+v5  fused_s1       median    0.1574 ms  min    0.1574  max    0.1574  std   0.0000      0.48 GFLOP/s      1.00 GB/s
+v5p fused_p8_s1    median    0.1700 ms  min    0.1700  max    0.1700  std   0.0000      0.45 GFLOP/s      0.93 GB/s
+v5  e2e_pinned     median    0.2344 ms  min    0.2344  max    0.2344  std   0.0000      0.32 GFLOP/s      1.01 GB/s
+speedup v3 vs v1: 1.15x  v3 vs v2: 0.34x  v4 vs v3: 0.88x
+speedup v3 vs v2 (both pretransposed K): 0.73x
+speedup v5 vs v1: 3.63x  v5 vs v2: 1.07x  v5 vs v3: 3.15x  v5p vs v1: 3.36x  v5p vs v4: 3.32x
+speedup vs cpu: v5 kernel 0.11x  v5 e2e pinned 0.07x
+v5 theoretical occupancy 100%  arithmetic intensity 0.480 FLOP/byte
+========= ERROR SUMMARY: 0 errors
+== compute-sanitizer synccheck splits=1
+========= COMPUTE-SANITIZER
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=3 H=4 L_max=37 D=65 seed=1 P=8 splits=1 tokens=73 reps=1 warmup=0 rel_l2 v1=1.269e-07 v2=9.524e-08 v2_kt=9.919e-08 v3=9.919e-08 v4=9.919e-08 v5=1.081e-07 v5p=1.148e-07 PASS
+v0  cpu_ref        median    0.0177 ms  min    0.0177  max    0.0177  std   0.0000      4.29 GFLOP/s      8.93 GB/s
+v1  kernels        median    0.0421 ms  min    0.0421  max    0.0421  std   0.0000      1.80 GFLOP/s      3.75 GB/s
+v2  kernels        median    0.1024 ms  min    0.1024  max    0.1024  std   0.0000      0.74 GFLOP/s      1.54 GB/s
+v2  kernels_kt     median    0.1004 ms  min    0.1004  max    0.1004  std   0.0000      0.76 GFLOP/s      1.58 GB/s
+v3  kernels_kt     median    0.1033 ms  min    0.1033  max    0.1033  std   0.0000      0.74 GFLOP/s      1.53 GB/s
+v4  kernels_p8     median    0.1055 ms  min    0.1055  max    0.1055  std   0.0000      0.72 GFLOP/s      1.50 GB/s
+v5  fused_s1       median    0.0778 ms  min    0.0778  max    0.0778  std   0.0000      0.98 GFLOP/s      2.03 GB/s
+v5p fused_p8_s1    median    0.1178 ms  min    0.1178  max    0.1178  std   0.0000      0.64 GFLOP/s      1.34 GB/s
+v5  e2e_pinned     median    0.1367 ms  min    0.1367  max    0.1367  std   0.0000      0.56 GFLOP/s      1.74 GB/s
+speedup v3 vs v1: 0.41x  v3 vs v2: 0.99x  v4 vs v3: 0.98x
+speedup v3 vs v2 (both pretransposed K): 0.97x
+speedup v5 vs v1: 0.54x  v5 vs v2: 1.32x  v5 vs v3: 1.33x  v5p vs v1: 0.36x  v5p vs v4: 0.90x
+speedup vs cpu: v5 kernel 0.23x  v5 e2e pinned 0.13x
+v5 theoretical occupancy 100%  arithmetic intensity 0.480 FLOP/byte
+========= ERROR SUMMARY: 0 errors
+== compute-sanitizer memcheck splits=2
+========= COMPUTE-SANITIZER
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=3 H=4 L_max=37 D=65 seed=1 P=8 splits=2 tokens=73 reps=1 warmup=0 rel_l2 v1=1.269e-07 v2=9.524e-08 v2_kt=9.919e-08 v3=9.919e-08 v4=9.919e-08 v5=1.028e-07 v5p=1.099e-07 PASS
+v0  cpu_ref        median    0.0170 ms  min    0.0170  max    0.0170  std   0.0000      4.46 GFLOP/s      9.28 GB/s
+v1  kernels        median    0.7267 ms  min    0.7267  max    0.7267  std   0.0000      0.10 GFLOP/s      0.22 GB/s
+v2  kernels        median    0.2171 ms  min    0.2171  max    0.2171  std   0.0000      0.35 GFLOP/s      0.73 GB/s
+v2  kernels_kt     median    0.4833 ms  min    0.4833  max    0.4833  std   0.0000      0.16 GFLOP/s      0.33 GB/s
+v3  kernels_kt     median    0.7026 ms  min    0.7026  max    0.7026  std   0.0000      0.11 GFLOP/s      0.22 GB/s
+v4  kernels_p8     median    0.8397 ms  min    0.8397  max    0.8397  std   0.0000      0.09 GFLOP/s      0.19 GB/s
+v5  fused_s2       median    0.2222 ms  min    0.2222  max    0.2222  std   0.0000      0.34 GFLOP/s      0.71 GB/s
+v5p fused_p8_s2    median    0.2212 ms  min    0.2212  max    0.2212  std   0.0000      0.34 GFLOP/s      0.71 GB/s
+v5  e2e_pinned     median    0.2930 ms  min    0.2930  max    0.2930  std   0.0000      0.26 GFLOP/s      0.81 GB/s
+speedup v3 vs v1: 1.03x  v3 vs v2: 0.31x  v4 vs v3: 0.84x
+speedup v3 vs v2 (both pretransposed K): 0.69x
+speedup v5 vs v1: 3.27x  v5 vs v2: 0.98x  v5 vs v3: 3.16x  v5p vs v1: 3.29x  v5p vs v4: 3.80x
+speedup vs cpu: v5 kernel 0.08x  v5 e2e pinned 0.06x
+v5 theoretical occupancy 100%  arithmetic intensity 0.480 FLOP/byte
+========= ERROR SUMMARY: 0 errors
+== compute-sanitizer racecheck splits=2
+========= COMPUTE-SANITIZER
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=3 H=4 L_max=37 D=65 seed=1 P=8 splits=2 tokens=73 reps=1 warmup=0 rel_l2 v1=1.269e-07 v2=9.524e-08 v2_kt=9.919e-08 v3=9.919e-08 v4=9.919e-08 v5=1.028e-07 v5p=1.099e-07 PASS
+v0  cpu_ref        median    0.0179 ms  min    0.0179  max    0.0179  std   0.0000      4.25 GFLOP/s      8.85 GB/s
+v1  kernels        median    5.0307 ms  min    5.0307  max    5.0307  std   0.0000      0.02 GFLOP/s      0.03 GB/s
+v2  kernels        median   10.1765 ms  min   10.1765  max   10.1765  std   0.0000      0.01 GFLOP/s      0.02 GB/s
+v2  kernels_kt     median   10.2533 ms  min   10.2533  max   10.2533  std   0.0000      0.01 GFLOP/s      0.02 GB/s
+v3  kernels_kt     median   10.4417 ms  min   10.4417  max   10.4417  std   0.0000      0.01 GFLOP/s      0.02 GB/s
+v4  kernels_p8     median   10.3649 ms  min   10.3649  max   10.3649  std   0.0000      0.01 GFLOP/s      0.02 GB/s
+v5  fused_s2       median    8.1480 ms  min    8.1480  max    8.1480  std   0.0000      0.01 GFLOP/s      0.02 GB/s
+v5p fused_p8_s2    median    8.1008 ms  min    8.1008  max    8.1008  std   0.0000      0.01 GFLOP/s      0.02 GB/s
+v5  e2e_pinned     median    8.2466 ms  min    8.2466  max    8.2466  std   0.0000      0.01 GFLOP/s      0.03 GB/s
+speedup v3 vs v1: 0.48x  v3 vs v2: 0.97x  v4 vs v3: 1.01x
+speedup v3 vs v2 (both pretransposed K): 0.98x
+speedup v5 vs v1: 0.62x  v5 vs v2: 1.25x  v5 vs v3: 1.28x  v5p vs v1: 0.62x  v5p vs v4: 1.28x
+speedup vs cpu: v5 kernel 0.00x  v5 e2e pinned 0.00x
+v5 theoretical occupancy 100%  arithmetic intensity 0.480 FLOP/byte
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+== compute-sanitizer initcheck splits=2
+========= COMPUTE-SANITIZER
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=3 H=4 L_max=37 D=65 seed=1 P=8 splits=2 tokens=73 reps=1 warmup=0 rel_l2 v1=1.269e-07 v2=9.524e-08 v2_kt=9.919e-08 v3=9.919e-08 v4=9.919e-08 v5=1.028e-07 v5p=1.099e-07 PASS
+v0  cpu_ref        median    0.0169 ms  min    0.0169  max    0.0169  std   0.0000      4.48 GFLOP/s      9.33 GB/s
+v1  kernels        median    0.5672 ms  min    0.5672  max    0.5672  std   0.0000      0.13 GFLOP/s      0.28 GB/s
+v2  kernels        median    0.1782 ms  min    0.1782  max    0.1782  std   0.0000      0.43 GFLOP/s      0.89 GB/s
+v2  kernels_kt     median    0.3440 ms  min    0.3440  max    0.3440  std   0.0000      0.22 GFLOP/s      0.46 GB/s
+v3  kernels_kt     median    0.4884 ms  min    0.4884  max    0.4884  std   0.0000      0.16 GFLOP/s      0.32 GB/s
+v4  kernels_p8     median    0.5458 ms  min    0.5458  max    0.5458  std   0.0000      0.14 GFLOP/s      0.29 GB/s
+v5  fused_s2       median    0.1690 ms  min    0.1690  max    0.1690  std   0.0000      0.45 GFLOP/s      0.94 GB/s
+v5p fused_p8_s2    median    0.1618 ms  min    0.1618  max    0.1618  std   0.0000      0.47 GFLOP/s      0.98 GB/s
+v5  e2e_pinned     median    0.2707 ms  min    0.2707  max    0.2707  std   0.0000      0.28 GFLOP/s      0.88 GB/s
+speedup v3 vs v1: 1.16x  v3 vs v2: 0.36x  v4 vs v3: 0.89x
+speedup v3 vs v2 (both pretransposed K): 0.70x
+speedup v5 vs v1: 3.36x  v5 vs v2: 1.05x  v5 vs v3: 2.89x  v5p vs v1: 3.51x  v5p vs v4: 3.37x
+speedup vs cpu: v5 kernel 0.10x  v5 e2e pinned 0.06x
+v5 theoretical occupancy 100%  arithmetic intensity 0.480 FLOP/byte
+========= ERROR SUMMARY: 0 errors
+== compute-sanitizer synccheck splits=2
+========= COMPUTE-SANITIZER
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=3 H=4 L_max=37 D=65 seed=1 P=8 splits=2 tokens=73 reps=1 warmup=0 rel_l2 v1=1.269e-07 v2=9.524e-08 v2_kt=9.919e-08 v3=9.919e-08 v4=9.919e-08 v5=1.028e-07 v5p=1.099e-07 PASS
+v0  cpu_ref        median    0.0171 ms  min    0.0171  max    0.0171  std   0.0000      4.44 GFLOP/s      9.25 GB/s
+v1  kernels        median    0.0502 ms  min    0.0502  max    0.0502  std   0.0000      1.51 GFLOP/s      3.15 GB/s
+v2  kernels        median    0.1042 ms  min    0.1042  max    0.1042  std   0.0000      0.73 GFLOP/s      1.52 GB/s
+v2  kernels_kt     median    0.1004 ms  min    0.1004  max    0.1004  std   0.0000      0.76 GFLOP/s      1.58 GB/s
+v3  kernels_kt     median    0.1011 ms  min    0.1011  max    0.1011  std   0.0000      0.75 GFLOP/s      1.56 GB/s
+v4  kernels_p8     median    0.1035 ms  min    0.1035  max    0.1035  std   0.0000      0.73 GFLOP/s      1.53 GB/s
+v5  fused_s2       median    0.0818 ms  min    0.0818  max    0.0818  std   0.0000      0.93 GFLOP/s      1.93 GB/s
+v5p fused_p8_s2    median    0.1126 ms  min    0.1126  max    0.1126  std   0.0000      0.67 GFLOP/s      1.40 GB/s
+v5  e2e_pinned     median    0.1482 ms  min    0.1482  max    0.1482  std   0.0000      0.51 GFLOP/s      1.60 GB/s
+speedup v3 vs v1: 0.50x  v3 vs v2: 1.03x  v4 vs v3: 0.98x
+speedup v3 vs v2 (both pretransposed K): 0.99x
+speedup v5 vs v1: 0.61x  v5 vs v2: 1.27x  v5 vs v3: 1.24x  v5p vs v1: 0.45x  v5p vs v4: 0.92x
+speedup vs cpu: v5 kernel 0.21x  v5 e2e pinned 0.12x
+v5 theoretical occupancy 100%  arithmetic intensity 0.480 FLOP/byte
+========= ERROR SUMMARY: 0 errors
