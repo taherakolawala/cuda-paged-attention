@@ -1,0 +1,17 @@
+B=3 H=4 L_max=37 D=65 seed=1 P=16 splits=1 tokens=73 reps=1 warmup=0 rel_l2 v1=1.269e-07 v2=9.524e-08 v2_kt=9.919e-08 v3=9.919e-08 v4=9.919e-08 v5=1.081e-07 v5p=1.148e-07 PASS
+B=3 H=4 L_max=37 D=65 seed=2 P=16 splits=1 tokens=82 reps=1 warmup=0 rel_l2 v1=1.294e-07 v2=1.138e-07 v2_kt=1.260e-07 v3=1.260e-07 v4=1.260e-07 v5=1.396e-07 v5p=1.335e-07 PASS
+B=7 H=5 L_max=300 D=96 seed=1 P=16 splits=2 tokens=1004 reps=1 warmup=0 rel_l2 v1=1.801e-07 v2=1.420e-07 v2_kt=1.501e-07 v3=1.501e-07 v4=1.501e-07 v5=1.468e-07 v5p=1.521e-07 PASS
+B=7 H=5 L_max=300 D=96 seed=2 P=16 splits=2 tokens=1117 reps=1 warmup=0 rel_l2 v1=2.580e-07 v2=2.032e-07 v2_kt=2.161e-07 v3=2.161e-07 v4=2.161e-07 v5=2.312e-07 v5p=2.248e-07 PASS
+B=16 H=32 L_max=1000 D=128 seed=1 P=16 splits=3 tokens=6554 reps=1 warmup=0 rel_l2 v1=2.809e-07 v2=2.197e-07 v2_kt=2.291e-07 v3=2.291e-07 v4=2.291e-07 v5=2.420e-07 v5p=2.433e-07 PASS
+B=16 H=32 L_max=1000 D=128 seed=2 P=16 splits=3 tokens=8705 reps=1 warmup=0 rel_l2 v1=4.943e-07 v2=3.862e-07 v2_kt=3.946e-07 v3=3.946e-07 v4=3.946e-07 v5=3.890e-07 v5p=3.869e-07 PASS
+B=32 H=32 L_max=4096 D=128 seed=1 P=16 splits=2 tokens=71342 reps=1 warmup=0 rel_l2 v1=6.625e-07 v2=5.132e-07 v2_kt=5.189e-07 v3=5.189e-07 v4=5.189e-07 v5=5.520e-07 v5p=5.511e-07 PASS
+B=32 H=32 L_max=4096 D=128 seed=2 P=16 splits=2 tokens=70331 reps=1 warmup=0 rel_l2 v1=6.177e-07 v2=4.804e-07 v2_kt=4.856e-07 v3=4.856e-07 v4=4.856e-07 v5=5.236e-07 v5p=5.261e-07 PASS
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+INJECTED BUG (drop last token of each split) B=3 H=4 L_max=37 D=65 seed=1 P=8 splits=1 rel_l2 v5=3.760e-01 v5p=3.760e-01 tol=1e-4 FAIL (bug caught)
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+INJECTED BUG (drop last token of each split) B=16 H=32 L_max=1000 D=128 seed=1 P=16 splits=1 rel_l2 v5=2.063e-01 v5p=2.063e-01 tol=1e-4 FAIL (bug caught)
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+INJECTED BUG (drop last token of each split) B=3 H=4 L_max=37 D=65 seed=1 P=8 splits=4 rel_l2 v5=3.798e-01 v5p=3.798e-01 tol=1e-4 FAIL (bug caught)
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+INJECTED BUG (drop last token of each split) B=16 H=32 L_max=1000 D=128 seed=1 P=16 splits=4 rel_l2 v5=2.078e-01 v5p=2.078e-01 tol=1e-4 FAIL (bug caught)
+verify status: 0

@@ -1,0 +1,664 @@
+make: 'bench_v5' is up to date.
+NVIDIA L4, 580.178.04
+Build cuda_12.9.r12.9/compiler.36037853_0
+make: 'bandwidth' is up to date.
+NVIDIA L4  SMs=58  L2=48 MB  peak dram 300.0 GB/s
+d2d copy        231.07 GB/s  (read+write, 1024 MB, median 9.294 ms)
+h2d pageable     24.28 GB/s
+h2d pinned       26.86 GB/s
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=3 H=4 L_max=37 D=65 seed=1 P=16 splits=1 tokens=73 reps=20 warmup=5 rel_l2 v1=1.269e-07 v2=9.524e-08 v2_kt=9.919e-08 v3=9.919e-08 v4=9.919e-08 v5=1.081e-07 v5p=1.148e-07 PASS
+v0  cpu_ref        median    0.0176 ms  min    0.0175  max    0.0178  std   0.0001      4.31 GFLOP/s      8.98 GB/s
+v1  kernels        median    0.0123 ms  min    0.0123  max    0.0133  std   0.0004      6.18 GFLOP/s     12.86 GB/s
+v2  kernels        median    0.0093 ms  min    0.0092  max    0.0102  std   0.0005      8.18 GFLOP/s     17.03 GB/s
+v2  kernels_kt     median    0.0107 ms  min    0.0102  max    0.0113  std   0.0005      7.07 GFLOP/s     14.72 GB/s
+v3  kernels_kt     median    0.0133 ms  min    0.0124  max    0.0133  std   0.0003      5.71 GFLOP/s     11.89 GB/s
+v4  kernels_p16    median    0.0143 ms  min    0.0143  max    0.0154  std   0.0005      5.30 GFLOP/s     11.03 GB/s
+v5  fused_s1       median    0.0120 ms  min    0.0113  max    0.0123  std   0.0004      6.32 GFLOP/s     13.16 GB/s
+v5p fused_p16_s1   median    0.0113 ms  min    0.0102  max    0.0113  std   0.0005      6.74 GFLOP/s     14.03 GB/s
+v5  e2e_pinned     median    0.0548 ms  min    0.0472  max    0.0556  std   0.0027      1.39 GFLOP/s      4.33 GB/s
+speedup v3 vs v1: 0.92x  v3 vs v2: 0.70x  v4 vs v3: 0.93x
+speedup v3 vs v2 (both pretransposed K): 0.81x
+speedup v5 vs v1: 1.02x  v5 vs v2: 0.77x  v5 vs v3: 1.11x  v5p vs v1: 1.09x  v5p vs v4: 1.27x
+speedup vs cpu: v5 kernel 1.47x  v5 e2e pinned 0.32x
+v5 theoretical occupancy 100%  arithmetic intensity 0.480 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=3 H=4 L_max=37 D=65 seed=2 P=16 splits=1 tokens=82 reps=20 warmup=5 rel_l2 v1=1.294e-07 v2=1.138e-07 v2_kt=1.260e-07 v3=1.260e-07 v4=1.260e-07 v5=1.396e-07 v5p=1.335e-07 PASS
+v0  cpu_ref        median    0.0204 ms  min    0.0203  max    0.0204  std   0.0000      4.19 GFLOP/s      8.68 GB/s
+v1  kernels        median    0.0132 ms  min    0.0123  max    0.0141  std   0.0005      6.44 GFLOP/s     13.35 GB/s
+v2  kernels        median    0.0093 ms  min    0.0091  max    0.0133  std   0.0009      9.17 GFLOP/s     19.02 GB/s
+v2  kernels_kt     median    0.0103 ms  min    0.0102  max    0.0113  std   0.0005      8.25 GFLOP/s     17.11 GB/s
+v3  kernels_kt     median    0.0133 ms  min    0.0126  max    0.0142  std   0.0003      6.41 GFLOP/s     13.28 GB/s
+v4  kernels_p16    median    0.0144 ms  min    0.0143  max    0.0154  std   0.0005      5.94 GFLOP/s     12.32 GB/s
+v5  fused_s1       median    0.0120 ms  min    0.0113  max    0.0123  std   0.0005      7.10 GFLOP/s     14.71 GB/s
+v5p fused_p16_s1   median    0.0113 ms  min    0.0102  max    0.0120  std   0.0004      7.57 GFLOP/s     15.70 GB/s
+v5  e2e_pinned     median    0.0551 ms  min    0.0478  max    0.0698  std   0.0050      1.55 GFLOP/s      4.31 GB/s
+speedup v3 vs v1: 1.00x  v3 vs v2: 0.70x  v4 vs v3: 0.93x
+speedup v3 vs v2 (both pretransposed K): 0.78x
+speedup v5 vs v1: 1.10x  v5 vs v2: 0.77x  v5 vs v3: 1.11x  v5p vs v1: 1.18x  v5p vs v4: 1.27x
+speedup vs cpu: v5 kernel 1.70x  v5 e2e pinned 0.37x
+v5 theoretical occupancy 100%  arithmetic intensity 0.482 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=8 H=8 L_max=512 D=128 seed=1 P=8 splits=4 tokens=2206 reps=20 warmup=5 rel_l2 v1=3.322e-07 v2=2.576e-07 v2_kt=2.719e-07 v3=2.719e-07 v4=2.719e-07 v5=2.284e-07 v5p=2.272e-07 PASS
+v0  cpu_ref        median    3.1645 ms  min    3.1429  max    3.2164  std   0.0300      2.86 GFLOP/s      5.73 GB/s
+v1  kernels        median    0.1736 ms  min    0.1730  max    0.1741  std   0.0005     52.06 GFLOP/s    104.50 GB/s
+v2  kernels        median    0.0312 ms  min    0.0307  max    0.0317  std   0.0005    289.46 GFLOP/s    581.02 GB/s
+v2  kernels_kt     median    0.0268 ms  min    0.0266  max    0.0276  std   0.0004    337.56 GFLOP/s    677.57 GB/s
+v3  kernels_kt     median    0.0287 ms  min    0.0276  max    0.0338  std   0.0012    315.14 GFLOP/s    632.57 GB/s
+v4  kernels_p8     median    0.0492 ms  min    0.0492  max    0.0502  std   0.0004    183.83 GFLOP/s    369.00 GB/s
+v5  fused_s4       median    0.0320 ms  min    0.0317  max    0.0328  std   0.0004    282.65 GFLOP/s    567.35 GB/s
+v5p fused_p8_s4    median    0.0368 ms  min    0.0358  max    0.0369  std   0.0004    245.43 GFLOP/s    492.64 GB/s
+v5  e2e_pinned     median    1.3249 ms  min    1.3236  max    1.4310  std   0.0237      6.82 GFLOP/s     25.37 GB/s
+speedup v3 vs v1: 6.05x  v3 vs v2: 1.09x  v4 vs v3: 0.58x
+speedup v3 vs v2 (both pretransposed K): 0.93x
+speedup v5 vs v1: 5.43x  v5 vs v2: 0.98x  v5 vs v3: 0.90x  v5p vs v1: 4.71x  v5p vs v4: 1.34x
+speedup vs cpu: v5 kernel 98.99x  v5 e2e pinned 2.39x
+v5 theoretical occupancy 100%  arithmetic intensity 0.498 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=8 H=8 L_max=512 D=128 seed=1 P=16 splits=4 tokens=2206 reps=20 warmup=5 rel_l2 v1=3.322e-07 v2=2.576e-07 v2_kt=2.719e-07 v3=2.719e-07 v4=2.719e-07 v5=2.284e-07 v5p=2.272e-07 PASS
+v0  cpu_ref        median    3.1354 ms  min    3.0680  max    3.1900  std   0.0414      2.88 GFLOP/s      5.78 GB/s
+v1  kernels        median    0.1731 ms  min    0.1730  max    0.1748  std   0.0005     52.19 GFLOP/s    104.76 GB/s
+v2  kernels        median    0.0317 ms  min    0.0307  max    0.0326  std   0.0005    284.65 GFLOP/s    571.35 GB/s
+v2  kernels_kt     median    0.0266 ms  min    0.0266  max    0.0276  std   0.0004    339.18 GFLOP/s    680.82 GB/s
+v3  kernels_kt     median    0.0287 ms  min    0.0276  max    0.0296  std   0.0005    315.14 GFLOP/s    632.57 GB/s
+v4  kernels_p16    median    0.0430 ms  min    0.0429  max    0.0440  std   0.0005    210.10 GFLOP/s    421.71 GB/s
+v5  fused_s4       median    0.0318 ms  min    0.0317  max    0.0328  std   0.0005    284.50 GFLOP/s    571.07 GB/s
+v5p fused_p16_s4   median    0.0358 ms  min    0.0348  max    0.0366  std   0.0005    252.11 GFLOP/s    506.06 GB/s
+v5  e2e_pinned     median    1.3249 ms  min    1.3234  max    1.4324  std   0.0241      6.82 GFLOP/s     25.38 GB/s
+speedup v3 vs v1: 6.04x  v3 vs v2: 1.11x  v4 vs v3: 0.67x
+speedup v3 vs v2 (both pretransposed K): 0.93x
+speedup v5 vs v1: 5.45x  v5 vs v2: 1.00x  v5 vs v3: 0.90x  v5p vs v1: 4.83x  v5p vs v4: 1.20x
+speedup vs cpu: v5 kernel 98.72x  v5 e2e pinned 2.37x
+v5 theoretical occupancy 100%  arithmetic intensity 0.498 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=8 H=8 L_max=512 D=128 seed=1 P=32 splits=4 tokens=2206 reps=20 warmup=5 rel_l2 v1=3.322e-07 v2=2.576e-07 v2_kt=2.719e-07 v3=2.719e-07 v4=2.719e-07 v5=2.284e-07 v5p=2.272e-07 PASS
+v0  cpu_ref        median    3.1579 ms  min    3.1390  max    3.2997  std   0.0507      2.86 GFLOP/s      5.74 GB/s
+v1  kernels        median    0.1731 ms  min    0.1731  max    0.1741  std   0.0005     52.21 GFLOP/s    104.80 GB/s
+v2  kernels        median    0.0317 ms  min    0.0307  max    0.0320  std   0.0004    284.93 GFLOP/s    571.93 GB/s
+v2  kernels_kt     median    0.0266 ms  min    0.0256  max    0.0276  std   0.0005    339.38 GFLOP/s    681.23 GB/s
+v3  kernels_kt     median    0.0286 ms  min    0.0276  max    0.0287  std   0.0004    316.02 GFLOP/s    634.34 GB/s
+v4  kernels_p32    median    0.0408 ms  min    0.0399  max    0.0410  std   0.0004    221.47 GFLOP/s    444.54 GB/s
+v5  fused_s4       median    0.0318 ms  min    0.0316  max    0.0328  std   0.0005    284.07 GFLOP/s    570.21 GB/s
+v5p fused_p32_s4   median    0.0358 ms  min    0.0348  max    0.0367  std   0.0005    252.11 GFLOP/s    506.06 GB/s
+v5  e2e_pinned     median    1.3250 ms  min    1.3236  max    1.4292  std   0.0233      6.82 GFLOP/s     25.37 GB/s
+speedup v3 vs v1: 6.05x  v3 vs v2: 1.11x  v4 vs v3: 0.70x
+speedup v3 vs v2 (both pretransposed K): 0.93x
+speedup v5 vs v1: 5.44x  v5 vs v2: 1.00x  v5 vs v3: 0.90x  v5p vs v1: 4.83x  v5p vs v4: 1.14x
+speedup vs cpu: v5 kernel 99.28x  v5 e2e pinned 2.38x
+v5 theoretical occupancy 100%  arithmetic intensity 0.498 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=8 H=8 L_max=512 D=128 seed=1 P=64 splits=4 tokens=2206 reps=20 warmup=5 rel_l2 v1=3.322e-07 v2=2.576e-07 v2_kt=2.719e-07 v3=2.719e-07 v4=2.719e-07 v5=2.284e-07 v5p=2.272e-07 PASS
+v0  cpu_ref        median    3.2048 ms  min    3.1378  max    3.2577  std   0.0349      2.82 GFLOP/s      5.66 GB/s
+v1  kernels        median    0.1731 ms  min    0.1731  max    0.1749  std   0.0006     52.21 GFLOP/s    104.80 GB/s
+v2  kernels        median    0.0313 ms  min    0.0307  max    0.0317  std   0.0005    288.28 GFLOP/s    578.65 GB/s
+v2  kernels_kt     median    0.0266 ms  min    0.0266  max    0.0276  std   0.0004    339.38 GFLOP/s    681.23 GB/s
+v3  kernels_kt     median    0.0277 ms  min    0.0276  max    0.0287  std   0.0005    326.63 GFLOP/s    655.62 GB/s
+v4  kernels_p64    median    0.0389 ms  min    0.0388  max    0.0398  std   0.0003    232.21 GFLOP/s    466.11 GB/s
+v5  fused_s4       median    0.0317 ms  min    0.0317  max    0.0335  std   0.0006    284.65 GFLOP/s    571.35 GB/s
+v5p fused_p64_s4   median    0.0358 ms  min    0.0348  max    0.0366  std   0.0005    252.11 GFLOP/s    506.06 GB/s
+v5  e2e_pinned     median    1.3247 ms  min    1.3233  max    1.4180  std   0.0209      6.82 GFLOP/s     25.38 GB/s
+speedup v3 vs v1: 6.26x  v3 vs v2: 1.13x  v4 vs v3: 0.71x
+speedup v3 vs v2 (both pretransposed K): 0.96x
+speedup v5 vs v1: 5.45x  v5 vs v2: 0.99x  v5 vs v3: 0.87x  v5p vs v1: 4.83x  v5p vs v4: 1.09x
+speedup vs cpu: v5 kernel 100.96x  v5 e2e pinned 2.42x
+v5 theoretical occupancy 100%  arithmetic intensity 0.498 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=16 H=32 L_max=1000 D=128 seed=1 P=8 splits=3 tokens=6554 reps=20 warmup=5 rel_l2 v1=2.809e-07 v2=2.197e-07 v2_kt=2.291e-07 v3=2.291e-07 v4=2.291e-07 v5=2.420e-07 v5p=2.433e-07 PASS
+v0  cpu_ref        median   38.2981 ms  min   38.1184  max   38.4249  std   0.0867      2.80 GFLOP/s      5.62 GB/s
+v1  kernels        median    1.7531 ms  min    1.7449  max    1.7595  std   0.0041     61.25 GFLOP/s    122.80 GB/s
+v2  kernels        median    0.8590 ms  min    0.8561  max    0.8641  std   0.0018    125.01 GFLOP/s    250.63 GB/s
+v2  kernels_kt     median    0.9339 ms  min    0.9318  max    0.9370  std   0.0014    114.98 GFLOP/s    230.53 GB/s
+v3  kernels_kt     median    0.9491 ms  min    0.9463  max    0.9542  std   0.0017    113.14 GFLOP/s    226.83 GB/s
+v4  kernels_p8     median    0.9447 ms  min    0.9410  max    0.9523  std   0.0033    113.67 GFLOP/s    227.89 GB/s
+v5  fused_s3       median    0.8428 ms  min    0.8417  max    0.8458  std   0.0009    127.42 GFLOP/s    255.46 GB/s
+v5p fused_p8_s3    median    0.8572 ms  min    0.8560  max    0.8600  std   0.0013    125.27 GFLOP/s    251.15 GB/s
+v5  e2e_pinned     median   20.4043 ms  min   20.3980  max   20.4251  std   0.0081      5.26 GFLOP/s     25.72 GB/s
+speedup v3 vs v1: 1.85x  v3 vs v2: 0.91x  v4 vs v3: 1.00x
+speedup v3 vs v2 (both pretransposed K): 0.98x
+speedup v5 vs v1: 2.08x  v5 vs v2: 1.02x  v5 vs v3: 1.13x  v5p vs v1: 2.05x  v5p vs v4: 1.10x
+speedup vs cpu: v5 kernel 45.44x  v5 e2e pinned 1.88x
+v5 theoretical occupancy 100%  arithmetic intensity 0.499 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=16 H=32 L_max=1000 D=128 seed=1 P=16 splits=3 tokens=6554 reps=20 warmup=5 rel_l2 v1=2.809e-07 v2=2.197e-07 v2_kt=2.291e-07 v3=2.291e-07 v4=2.291e-07 v5=2.420e-07 v5p=2.433e-07 PASS
+v0  cpu_ref        median   39.2570 ms  min   39.0299  max   39.4071  std   0.1158      2.74 GFLOP/s      5.48 GB/s
+v1  kernels        median    1.7541 ms  min    1.7456  max    1.7723  std   0.0062     61.22 GFLOP/s    122.73 GB/s
+v2  kernels        median    0.8581 ms  min    0.8550  max    0.8620  std   0.0015    125.14 GFLOP/s    250.88 GB/s
+v2  kernels_kt     median    0.9346 ms  min    0.9318  max    0.9452  std   0.0029    114.89 GFLOP/s    230.34 GB/s
+v3  kernels_kt     median    0.9487 ms  min    0.9459  max    0.9512  std   0.0015    113.18 GFLOP/s    226.92 GB/s
+v4  kernels_p16    median    0.9206 ms  min    0.9185  max    0.9605  std   0.0090    116.65 GFLOP/s    233.86 GB/s
+v5  fused_s3       median    0.8437 ms  min    0.8420  max    0.8456  std   0.0011    127.28 GFLOP/s    255.18 GB/s
+v5p fused_p16_s3   median    0.8509 ms  min    0.8489  max    0.8538  std   0.0012    126.19 GFLOP/s    253.00 GB/s
+v5  e2e_pinned     median   20.4014 ms  min   20.3967  max   20.4184  std   0.0066      5.26 GFLOP/s     25.72 GB/s
+speedup v3 vs v1: 1.85x  v3 vs v2: 0.90x  v4 vs v3: 1.03x
+speedup v3 vs v2 (both pretransposed K): 0.99x
+speedup v5 vs v1: 2.08x  v5 vs v2: 1.02x  v5 vs v3: 1.12x  v5p vs v1: 2.06x  v5p vs v4: 1.08x
+speedup vs cpu: v5 kernel 46.53x  v5 e2e pinned 1.92x
+v5 theoretical occupancy 100%  arithmetic intensity 0.499 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=16 H=32 L_max=1000 D=128 seed=1 P=32 splits=3 tokens=6554 reps=20 warmup=5 rel_l2 v1=2.809e-07 v2=2.197e-07 v2_kt=2.291e-07 v3=2.291e-07 v4=2.291e-07 v5=2.420e-07 v5p=2.433e-07 PASS
+v0  cpu_ref        median   37.9111 ms  min   37.7657  max   38.1303  std   0.1187      2.83 GFLOP/s      5.68 GB/s
+v1  kernels        median    1.7531 ms  min    1.7449  max    1.7684  std   0.0057     61.25 GFLOP/s    122.80 GB/s
+v2  kernels        median    0.8587 ms  min    0.8569  max    0.8632  std   0.0017    125.06 GFLOP/s    250.72 GB/s
+v2  kernels_kt     median    0.9349 ms  min    0.9318  max    0.9389  std   0.0016    114.86 GFLOP/s    230.27 GB/s
+v3  kernels_kt     median    0.9487 ms  min    0.9472  max    0.9503  std   0.0008    113.19 GFLOP/s    226.93 GB/s
+v4  kernels_p32    median    0.9124 ms  min    0.9103  max    0.9943  std   0.0185    117.69 GFLOP/s    235.96 GB/s
+v5  fused_s3       median    0.8436 ms  min    0.8407  max    0.8458  std   0.0011    127.28 GFLOP/s    255.18 GB/s
+v5p fused_p32_s3   median    0.8468 ms  min    0.8458  max    0.8486  std   0.0008    126.80 GFLOP/s    254.22 GB/s
+v5  e2e_pinned     median   20.4050 ms  min   20.3969  max   20.4225  std   0.0074      5.26 GFLOP/s     25.72 GB/s
+speedup v3 vs v1: 1.85x  v3 vs v2: 0.91x  v4 vs v3: 1.04x
+speedup v3 vs v2 (both pretransposed K): 0.99x
+speedup v5 vs v1: 2.08x  v5 vs v2: 1.02x  v5 vs v3: 1.12x  v5p vs v1: 2.07x  v5p vs v4: 1.08x
+speedup vs cpu: v5 kernel 44.94x  v5 e2e pinned 1.86x
+v5 theoretical occupancy 100%  arithmetic intensity 0.499 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=16 H=32 L_max=1000 D=128 seed=1 P=64 splits=3 tokens=6554 reps=20 warmup=5 rel_l2 v1=2.809e-07 v2=2.197e-07 v2_kt=2.291e-07 v3=2.291e-07 v4=2.291e-07 v5=2.420e-07 v5p=2.433e-07 PASS
+v0  cpu_ref        median   38.7080 ms  min   38.2740  max   39.1589  std   0.2497      2.77 GFLOP/s      5.56 GB/s
+v1  kernels        median    1.7525 ms  min    1.7449  max    1.7623  std   0.0045     61.27 GFLOP/s    122.84 GB/s
+v2  kernels        median    0.8581 ms  min    0.8571  max    0.8612  std   0.0010    125.14 GFLOP/s    250.88 GB/s
+v2  kernels_kt     median    0.9347 ms  min    0.9329  max    0.9381  std   0.0013    114.88 GFLOP/s    230.32 GB/s
+v3  kernels_kt     median    0.9482 ms  min    0.9452  max    0.9520  std   0.0016    113.24 GFLOP/s    227.04 GB/s
+v4  kernels_p64    median    0.9247 ms  min    0.9236  max    1.0189  std   0.0210    116.13 GFLOP/s    232.82 GB/s
+v5  fused_s3       median    0.8428 ms  min    0.8415  max    0.8448  std   0.0010    127.42 GFLOP/s    255.46 GB/s
+v5p fused_p64_s3   median    0.8755 ms  min    0.8744  max    0.8774  std   0.0009    122.65 GFLOP/s    245.89 GB/s
+v5  e2e_pinned     median   20.4031 ms  min   20.3945  max   20.4235  std   0.0087      5.26 GFLOP/s     25.72 GB/s
+speedup v3 vs v1: 1.85x  v3 vs v2: 0.90x  v4 vs v3: 1.03x
+speedup v3 vs v2 (both pretransposed K): 0.99x
+speedup v5 vs v1: 2.08x  v5 vs v2: 1.02x  v5 vs v3: 1.13x  v5p vs v1: 2.00x  v5p vs v4: 1.06x
+speedup vs cpu: v5 kernel 45.93x  v5 e2e pinned 1.90x
+v5 theoretical occupancy 100%  arithmetic intensity 0.499 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=32 H=32 L_max=2048 D=128 seed=1 P=8 splits=2 tokens=32430 reps=20 warmup=5 rel_l2 v1=5.677e-07 v2=4.411e-07 v2_kt=4.459e-07 v3=4.459e-07 v4=4.459e-07 v5=5.010e-07 v5p=5.011e-07 PASS
+v0  cpu_ref        median  200.2520 ms  min  194.1856  max  201.3029  std   2.0341      2.65 GFLOP/s      5.31 GB/s
+v1  kernels        median    7.2105 ms  min    7.1741  max    7.2264  std   0.0142     73.69 GFLOP/s    147.52 GB/s
+v2  kernels        median    4.3007 ms  min    4.2916  max    4.3100  std   0.0050    123.55 GFLOP/s    247.34 GB/s
+v2  kernels_kt     median    4.4099 ms  min    4.4001  max    4.4184  std   0.0049    120.49 GFLOP/s    241.21 GB/s
+v3  kernels_kt     median    4.3382 ms  min    4.3315  max    4.3479  std   0.0049    122.48 GFLOP/s    245.20 GB/s
+v4  kernels_p8     median    4.9454 ms  min    4.7555  max    5.0638  std   0.0910    107.44 GFLOP/s    215.09 GB/s
+v5  fused_s2       median    4.0765 ms  min    4.0755  max    4.0827  std   0.0017    130.34 GFLOP/s    260.94 GB/s
+v5p fused_p8_s2    median    4.1364 ms  min    4.1226  max    4.1523  std   0.0085    128.45 GFLOP/s    257.16 GB/s
+v5  e2e_pinned     median   84.0667 ms  min   84.0464  max   84.0878  std   0.0096      6.32 GFLOP/s     25.56 GB/s
+speedup v3 vs v1: 1.66x  v3 vs v2: 0.99x  v4 vs v3: 0.88x
+speedup v3 vs v2 (both pretransposed K): 1.02x
+speedup v5 vs v1: 1.77x  v5 vs v2: 1.05x  v5 vs v3: 1.06x  v5p vs v1: 1.74x  v5p vs v4: 1.20x
+speedup vs cpu: v5 kernel 49.12x  v5 e2e pinned 2.38x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=32 H=32 L_max=2048 D=128 seed=1 P=16 splits=2 tokens=32430 reps=20 warmup=5 rel_l2 v1=5.677e-07 v2=4.411e-07 v2_kt=4.459e-07 v3=4.459e-07 v4=4.459e-07 v5=5.010e-07 v5p=5.011e-07 PASS
+v0  cpu_ref        median  198.9370 ms  min  192.4445  max  200.9667  std   3.4484      2.67 GFLOP/s      5.35 GB/s
+v1  kernels        median    7.2124 ms  min    7.1578  max    7.2404  std   0.0218     73.67 GFLOP/s    147.48 GB/s
+v2  kernels        median    4.2997 ms  min    4.2908  max    4.3100  std   0.0044    123.57 GFLOP/s    247.39 GB/s
+v2  kernels_kt     median    4.4103 ms  min    4.4042  max    4.4174  std   0.0048    120.48 GFLOP/s    241.19 GB/s
+v3  kernels_kt     median    4.3402 ms  min    4.3284  max    4.3479  std   0.0054    122.42 GFLOP/s    245.09 GB/s
+v4  kernels_p16    median    4.4252 ms  min    4.4206  max    4.8722  std   0.1001    120.07 GFLOP/s    240.38 GB/s
+v5  fused_s2       median    4.0765 ms  min    4.0745  max    4.0806  std   0.0017    130.34 GFLOP/s    260.94 GB/s
+v5p fused_p16_s2   median    4.1093 ms  min    4.1032  max    4.1247  std   0.0051    129.30 GFLOP/s    258.86 GB/s
+v5  e2e_pinned     median   84.0721 ms  min   84.0555  max   84.0890  std   0.0086      6.32 GFLOP/s     25.56 GB/s
+speedup v3 vs v1: 1.66x  v3 vs v2: 0.99x  v4 vs v3: 0.98x
+speedup v3 vs v2 (both pretransposed K): 1.02x
+speedup v5 vs v1: 1.77x  v5 vs v2: 1.05x  v5 vs v3: 1.06x  v5p vs v1: 1.76x  v5p vs v4: 1.08x
+speedup vs cpu: v5 kernel 48.80x  v5 e2e pinned 2.37x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=32 H=32 L_max=2048 D=128 seed=1 P=32 splits=2 tokens=32430 reps=20 warmup=5 rel_l2 v1=5.677e-07 v2=4.411e-07 v2_kt=4.459e-07 v3=4.459e-07 v4=4.459e-07 v5=5.010e-07 v5p=5.011e-07 PASS
+v0  cpu_ref        median  198.0594 ms  min  192.7873  max  200.4523  std   2.8446      2.68 GFLOP/s      5.37 GB/s
+v1  kernels        median    7.2115 ms  min    7.1711  max    7.2448  std   0.0191     73.68 GFLOP/s    147.50 GB/s
+v2  kernels        median    4.3003 ms  min    4.2875  max    4.3172  std   0.0078    123.56 GFLOP/s    247.36 GB/s
+v2  kernels_kt     median    4.4089 ms  min    4.4019  max    4.4206  std   0.0046    120.51 GFLOP/s    241.26 GB/s
+v3  kernels_kt     median    4.3366 ms  min    4.3295  max    4.3500  std   0.0063    122.52 GFLOP/s    245.29 GB/s
+v4  kernels_p32    median    4.3034 ms  min    4.2957  max    4.9826  std   0.1587    123.47 GFLOP/s    247.18 GB/s
+v5  fused_s2       median    4.0776 ms  min    4.0724  max    4.0827  std   0.0026    130.31 GFLOP/s    260.87 GB/s
+v5p fused_p32_s2   median    4.0970 ms  min    4.0909  max    4.1052  std   0.0043    129.69 GFLOP/s    259.63 GB/s
+v5  e2e_pinned     median   84.0876 ms  min   84.0608  max   84.1198  std   0.0149      6.32 GFLOP/s     25.55 GB/s
+speedup v3 vs v1: 1.66x  v3 vs v2: 0.99x  v4 vs v3: 1.01x
+speedup v3 vs v2 (both pretransposed K): 1.02x
+speedup v5 vs v1: 1.77x  v5 vs v2: 1.05x  v5 vs v3: 1.06x  v5p vs v1: 1.76x  v5p vs v4: 1.05x
+speedup vs cpu: v5 kernel 48.57x  v5 e2e pinned 2.36x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=32 H=32 L_max=2048 D=128 seed=1 P=64 splits=2 tokens=32430 reps=20 warmup=5 rel_l2 v1=5.677e-07 v2=4.411e-07 v2_kt=4.459e-07 v3=4.459e-07 v4=4.459e-07 v5=5.010e-07 v5p=5.011e-07 PASS
+v0  cpu_ref        median  198.3289 ms  min  194.0357  max  201.3310  std   2.6598      2.68 GFLOP/s      5.36 GB/s
+v1  kernels        median    7.2146 ms  min    7.1854  max    7.2479  std   0.0179     73.65 GFLOP/s    147.44 GB/s
+v2  kernels        median    4.3023 ms  min    4.2916  max    4.3131  std   0.0062    123.50 GFLOP/s    247.24 GB/s
+v2  kernels_kt     median    4.4102 ms  min    4.4031  max    4.4194  std   0.0039    120.48 GFLOP/s    241.19 GB/s
+v3  kernels_kt     median    4.3380 ms  min    4.3295  max    4.3469  std   0.0043    122.48 GFLOP/s    245.21 GB/s
+v4  kernels_p64    median    4.2752 ms  min    4.2629  max    4.9254  std   0.1616    124.28 GFLOP/s    248.81 GB/s
+v5  fused_s2       median    4.0765 ms  min    4.0735  max    4.0806  std   0.0018    130.34 GFLOP/s    260.94 GB/s
+v5p fused_p64_s2   median    4.2312 ms  min    4.2230  max    4.2414  std   0.0061    125.58 GFLOP/s    251.40 GB/s
+v5  e2e_pinned     median   84.0834 ms  min   84.0592  max   84.1081  std   0.0114      6.32 GFLOP/s     25.55 GB/s
+speedup v3 vs v1: 1.66x  v3 vs v2: 0.99x  v4 vs v3: 1.01x
+speedup v3 vs v2 (both pretransposed K): 1.02x
+speedup v5 vs v1: 1.77x  v5 vs v2: 1.06x  v5 vs v3: 1.06x  v5p vs v1: 1.71x  v5p vs v4: 1.01x
+speedup vs cpu: v5 kernel 48.65x  v5 e2e pinned 2.36x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=32 H=32 L_max=4096 D=128 seed=1 P=8 splits=2 tokens=71342 reps=20 warmup=5 rel_l2 v1=6.625e-07 v2=5.132e-07 v2_kt=5.189e-07 v3=5.189e-07 v4=5.189e-07 v5=5.520e-07 v5p=5.511e-07 PASS
+v0  cpu_ref        median  488.3442 ms  min  483.9080  max  499.3050  std   4.9514      2.39 GFLOP/s      4.79 GB/s
+v1  kernels        median   15.5141 ms  min   15.4440  max   15.6703  std   0.0675     75.34 GFLOP/s    150.75 GB/s
+v2  kernels        median    9.4884 ms  min    9.4779  max    9.5090  std   0.0075    123.19 GFLOP/s    246.49 GB/s
+v2  kernels_kt     median    9.6589 ms  min    9.6483  max    9.6707  std   0.0060    121.01 GFLOP/s    242.14 GB/s
+v3  kernels_kt     median    9.5001 ms  min    9.4853  max    9.5191  std   0.0088    123.04 GFLOP/s    246.18 GB/s
+v4  kernels_p8     median   11.3965 ms  min   11.0744  max   11.5147  std   0.1327    102.56 GFLOP/s    205.22 GB/s
+v5  fused_s2       median    8.9926 ms  min    8.9856  max    8.9999  std   0.0035    129.98 GFLOP/s    260.08 GB/s
+v5p fused_p8_s2    median    9.1443 ms  min    9.1106  max    9.1750  std   0.0154    127.82 GFLOP/s    255.76 GB/s
+v5  e2e_pinned     median  168.9923 ms  min  168.9666  max  169.0200  std   0.0170      6.92 GFLOP/s     25.42 GB/s
+speedup v3 vs v1: 1.63x  v3 vs v2: 1.00x  v4 vs v3: 0.83x
+speedup v3 vs v2 (both pretransposed K): 1.02x
+speedup v5 vs v1: 1.73x  v5 vs v2: 1.06x  v5 vs v3: 1.06x  v5p vs v1: 1.70x  v5p vs v4: 1.25x
+speedup vs cpu: v5 kernel 54.30x  v5 e2e pinned 2.89x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=32 H=32 L_max=4096 D=128 seed=1 P=16 splits=2 tokens=71342 reps=20 warmup=5 rel_l2 v1=6.625e-07 v2=5.132e-07 v2_kt=5.189e-07 v3=5.189e-07 v4=5.189e-07 v5=5.520e-07 v5p=5.511e-07 PASS
+v0  cpu_ref        median  483.3977 ms  min  480.3142  max  486.8427  std   1.9503      2.42 GFLOP/s      4.84 GB/s
+v1  kernels        median   15.5099 ms  min   15.4266  max   15.7532  std   0.0929     75.36 GFLOP/s    150.79 GB/s
+v2  kernels        median    9.4848 ms  min    9.4779  max    9.4986  std   0.0066    123.24 GFLOP/s    246.58 GB/s
+v2  kernels_kt     median    9.6578 ms  min    9.6545  max    9.6696  std   0.0039    121.03 GFLOP/s    242.17 GB/s
+v3  kernels_kt     median    9.4997 ms  min    9.4833  max    9.5334  std   0.0126    123.04 GFLOP/s    246.20 GB/s
+v4  kernels_p16    median    9.6333 ms  min    9.6236  max   10.1140  std   0.1075    121.34 GFLOP/s    242.78 GB/s
+v5  fused_s2       median    8.9876 ms  min    8.9843  max    8.9969  std   0.0039    130.05 GFLOP/s    260.22 GB/s
+v5p fused_p16_s2   median    9.0761 ms  min    9.0540  max    9.0995  std   0.0123    128.79 GFLOP/s    257.69 GB/s
+v5  e2e_pinned     median  168.9739 ms  min  168.9495  max  169.0303  std   0.0258      6.92 GFLOP/s     25.42 GB/s
+speedup v3 vs v1: 1.63x  v3 vs v2: 1.00x  v4 vs v3: 0.99x
+speedup v3 vs v2 (both pretransposed K): 1.02x
+speedup v5 vs v1: 1.73x  v5 vs v2: 1.06x  v5 vs v3: 1.06x  v5p vs v1: 1.71x  v5p vs v4: 1.06x
+speedup vs cpu: v5 kernel 53.78x  v5 e2e pinned 2.86x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=32 H=32 L_max=4096 D=128 seed=1 P=32 splits=2 tokens=71342 reps=20 warmup=5 rel_l2 v1=6.625e-07 v2=5.132e-07 v2_kt=5.189e-07 v3=5.189e-07 v4=5.189e-07 v5=5.520e-07 v5p=5.511e-07 PASS
+v0  cpu_ref        median  489.2255 ms  min  474.4292  max  493.7795  std   6.7854      2.39 GFLOP/s      4.78 GB/s
+v1  kernels        median   15.5361 ms  min   15.4307  max   15.6590  std   0.0654     75.24 GFLOP/s    150.54 GB/s
+v2  kernels        median    9.4884 ms  min    9.4728  max    9.5017  std   0.0072    123.19 GFLOP/s    246.49 GB/s
+v2  kernels_kt     median    9.6568 ms  min    9.6471  max    9.6717  std   0.0059    121.04 GFLOP/s    242.19 GB/s
+v3  kernels_kt     median    9.5007 ms  min    9.4842  max    9.5396  std   0.0119    123.03 GFLOP/s    246.17 GB/s
+v4  kernels_p32    median    9.3778 ms  min    9.3624  max   10.8299  std   0.3249    124.64 GFLOP/s    249.40 GB/s
+v5  fused_s2       median    8.9887 ms  min    8.9836  max    9.0194  std   0.0077    130.04 GFLOP/s    260.19 GB/s
+v5p fused_p32_s2   median    9.0296 ms  min    9.0092  max    9.0563  std   0.0139    129.45 GFLOP/s    259.01 GB/s
+v5  e2e_pinned     median  168.9824 ms  min  168.9548  max  169.0229  std   0.0182      6.92 GFLOP/s     25.42 GB/s
+speedup v3 vs v1: 1.64x  v3 vs v2: 1.00x  v4 vs v3: 1.01x
+speedup v3 vs v2 (both pretransposed K): 1.02x
+speedup v5 vs v1: 1.73x  v5 vs v2: 1.06x  v5 vs v3: 1.06x  v5p vs v1: 1.72x  v5p vs v4: 1.04x
+speedup vs cpu: v5 kernel 54.43x  v5 e2e pinned 2.90x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=32 H=32 L_max=4096 D=128 seed=1 P=64 splits=2 tokens=71342 reps=20 warmup=5 rel_l2 v1=6.625e-07 v2=5.132e-07 v2_kt=5.189e-07 v3=5.189e-07 v4=5.189e-07 v5=5.520e-07 v5p=5.511e-07 PASS
+v0  cpu_ref        median  486.5852 ms  min  482.1929  max  491.7449  std   3.0996      2.40 GFLOP/s      4.81 GB/s
+v1  kernels        median   15.5135 ms  min   15.4513  max   15.6396  std   0.0513     75.35 GFLOP/s    150.76 GB/s
+v2  kernels        median    9.4879 ms  min    9.4751  max    9.4996  std   0.0063    123.20 GFLOP/s    246.50 GB/s
+v2  kernels_kt     median    9.6584 ms  min    9.6481  max    9.6717  std   0.0073    121.02 GFLOP/s    242.15 GB/s
+v3  kernels_kt     median    9.5036 ms  min    9.4833  max    9.5232  std   0.0107    122.99 GFLOP/s    246.09 GB/s
+v4  kernels_p64    median    9.3742 ms  min    9.3399  max   10.7487  std   0.3255    124.69 GFLOP/s    249.49 GB/s
+v5  fused_s2       median    8.9907 ms  min    8.9824  max    9.0043  std   0.0058    130.01 GFLOP/s    260.13 GB/s
+v5p fused_p64_s2   median    9.3327 ms  min    9.3061  max    9.3594  std   0.0149    125.24 GFLOP/s    250.60 GB/s
+v5  e2e_pinned     median  168.9818 ms  min  168.9640  max  169.0225  std   0.0135      6.92 GFLOP/s     25.42 GB/s
+speedup v3 vs v1: 1.63x  v3 vs v2: 1.00x  v4 vs v3: 1.01x
+speedup v3 vs v2 (both pretransposed K): 1.02x
+speedup v5 vs v1: 1.73x  v5 vs v2: 1.06x  v5 vs v3: 1.06x  v5p vs v1: 1.66x  v5p vs v4: 1.00x
+speedup vs cpu: v5 kernel 54.12x  v5 e2e pinned 2.88x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=32 H=32 L_max=2048 D=64 seed=1 P=8 splits=2 tokens=32430 reps=20 warmup=5 rel_l2 v1=5.651e-07 v2=4.377e-07 v2_kt=4.396e-07 v3=4.396e-07 v4=4.396e-07 v5=5.092e-07 v5p=5.093e-07 PASS
+v0  cpu_ref        median   81.3376 ms  min   80.8817  max   82.4292  std   0.5584      3.27 GFLOP/s      6.54 GB/s
+v1  kernels        median    4.4288 ms  min    4.4134  max    4.4483  std   0.0113     59.99 GFLOP/s    120.09 GB/s
+v2  kernels        median    2.2876 ms  min    2.2567  max    2.3347  std   0.0221    116.13 GFLOP/s    232.49 GB/s
+v2  kernels_kt     median    2.2190 ms  min    2.2139  max    2.2231  std   0.0026    119.72 GFLOP/s    239.68 GB/s
+v3  kernels_kt     median    2.1893 ms  min    2.1862  max    2.1914  std   0.0013    121.35 GFLOP/s    242.93 GB/s
+v4  kernels_p8     median    2.4263 ms  min    2.3980  max    2.4758  std   0.0218    109.49 GFLOP/s    219.20 GB/s
+v5  fused_s2       median    2.2308 ms  min    2.2211  max    2.2364  std   0.0047    119.09 GFLOP/s    238.42 GB/s
+v5p fused_p8_s2    median    2.1760 ms  min    2.1606  max    2.2271  std   0.0157    122.09 GFLOP/s    244.42 GB/s
+v5  e2e_pinned     median   42.2363 ms  min   42.2147  max   42.2644  std   0.0144      6.29 GFLOP/s     25.43 GB/s
+speedup v3 vs v1: 2.02x  v3 vs v2: 1.04x  v4 vs v3: 0.90x
+speedup v3 vs v2 (both pretransposed K): 1.01x
+speedup v5 vs v1: 1.99x  v5 vs v2: 1.03x  v5 vs v3: 0.98x  v5p vs v1: 2.04x  v5p vs v4: 1.12x
+speedup vs cpu: v5 kernel 36.46x  v5 e2e pinned 1.93x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=32 H=32 L_max=2048 D=64 seed=1 P=16 splits=2 tokens=32430 reps=20 warmup=5 rel_l2 v1=5.651e-07 v2=4.377e-07 v2_kt=4.396e-07 v3=4.396e-07 v4=4.396e-07 v5=5.092e-07 v5p=5.093e-07 PASS
+v0  cpu_ref        median   81.1987 ms  min   80.7713  max   82.5377  std   0.4924      3.27 GFLOP/s      6.55 GB/s
+v1  kernels        median    4.4252 ms  min    4.4114  max    4.4524  std   0.0125     60.03 GFLOP/s    120.19 GB/s
+v2  kernels        median    2.2943 ms  min    2.2569  max    2.3243  std   0.0215    115.80 GFLOP/s    231.82 GB/s
+v2  kernels_kt     median    2.2189 ms  min    2.2139  max    2.2231  std   0.0019    119.73 GFLOP/s    239.69 GB/s
+v3  kernels_kt     median    2.1873 ms  min    2.1852  max    2.1903  std   0.0016    121.46 GFLOP/s    243.16 GB/s
+v4  kernels_p16    median    2.2609 ms  min    2.2569  max    2.2651  std   0.0021    117.50 GFLOP/s    235.24 GB/s
+v5  fused_s2       median    2.2272 ms  min    2.2160  max    2.2384  std   0.0055    119.28 GFLOP/s    238.80 GB/s
+v5p fused_p16_s2   median    2.1574 ms  min    2.1421  max    2.1779  std   0.0114    123.14 GFLOP/s    246.52 GB/s
+v5  e2e_pinned     median   42.2318 ms  min   42.2213  max   42.2726  std   0.0132      6.29 GFLOP/s     25.44 GB/s
+speedup v3 vs v1: 2.02x  v3 vs v2: 1.05x  v4 vs v3: 0.97x
+speedup v3 vs v2 (both pretransposed K): 1.01x
+speedup v5 vs v1: 1.99x  v5 vs v2: 1.03x  v5 vs v3: 0.98x  v5p vs v1: 2.05x  v5p vs v4: 1.05x
+speedup vs cpu: v5 kernel 36.46x  v5 e2e pinned 1.92x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=32 H=32 L_max=2048 D=64 seed=1 P=32 splits=2 tokens=32430 reps=20 warmup=5 rel_l2 v1=5.651e-07 v2=4.377e-07 v2_kt=4.396e-07 v3=4.396e-07 v4=4.396e-07 v5=5.092e-07 v5p=5.093e-07 PASS
+v0  cpu_ref        median   81.6068 ms  min   81.3927  max   82.6476  std   0.4599      3.26 GFLOP/s      6.52 GB/s
+v1  kernels        median    4.4303 ms  min    4.4083  max    4.4564  std   0.0133     59.97 GFLOP/s    120.05 GB/s
+v2  kernels        median    2.2871 ms  min    2.2559  max    2.3144  std   0.0227    116.16 GFLOP/s    232.55 GB/s
+v2  kernels_kt     median    2.2188 ms  min    2.2139  max    2.2211  std   0.0017    119.73 GFLOP/s    239.70 GB/s
+v3  kernels_kt     median    2.1893 ms  min    2.1873  max    2.1923  std   0.0011    121.35 GFLOP/s    242.93 GB/s
+v4  kernels_p32    median    2.1944 ms  min    2.1893  max    2.3951  std   0.0450    121.06 GFLOP/s    242.37 GB/s
+v5  fused_s2       median    2.2271 ms  min    2.2197  max    2.2385  std   0.0053    119.29 GFLOP/s    238.81 GB/s
+v5p fused_p32_s2   median    2.1493 ms  min    2.1217  max    2.1628  std   0.0126    123.61 GFLOP/s    247.46 GB/s
+v5  e2e_pinned     median   42.2361 ms  min   42.2204  max   42.2611  std   0.0108      6.29 GFLOP/s     25.43 GB/s
+speedup v3 vs v1: 2.02x  v3 vs v2: 1.04x  v4 vs v3: 1.00x
+speedup v3 vs v2 (both pretransposed K): 1.01x
+speedup v5 vs v1: 1.99x  v5 vs v2: 1.03x  v5 vs v3: 0.98x  v5p vs v1: 2.06x  v5p vs v4: 1.02x
+speedup vs cpu: v5 kernel 36.64x  v5 e2e pinned 1.93x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=32 H=32 L_max=2048 D=64 seed=1 P=64 splits=2 tokens=32430 reps=20 warmup=5 rel_l2 v1=5.651e-07 v2=4.377e-07 v2_kt=4.396e-07 v3=4.396e-07 v4=4.396e-07 v5=5.092e-07 v5p=5.093e-07 PASS
+v0  cpu_ref        median   81.5856 ms  min   81.0039  max   83.0035  std   0.5805      3.26 GFLOP/s      6.52 GB/s
+v1  kernels        median    4.4283 ms  min    4.4000  max    4.4799  std   0.0204     59.99 GFLOP/s    120.10 GB/s
+v2  kernels        median    2.2958 ms  min    2.2545  max    2.3253  std   0.0257    115.72 GFLOP/s    231.66 GB/s
+v2  kernels_kt     median    2.2180 ms  min    2.2157  max    2.2221  std   0.0013    119.78 GFLOP/s    239.79 GB/s
+v3  kernels_kt     median    2.1901 ms  min    2.1852  max    2.1924  std   0.0020    121.30 GFLOP/s    242.84 GB/s
+v4  kernels_p64    median    2.1832 ms  min    2.1799  max    2.3255  std   0.0318    121.69 GFLOP/s    243.62 GB/s
+v5  fused_s2       median    2.2277 ms  min    2.2159  max    2.2385  std   0.0060    119.26 GFLOP/s    238.75 GB/s
+v5p fused_p64_s2   median    2.1990 ms  min    2.1760  max    2.2311  std   0.0153    120.81 GFLOP/s    241.86 GB/s
+v5  e2e_pinned     median   42.2306 ms  min   42.2201  max   42.2495  std   0.0094      6.29 GFLOP/s     25.44 GB/s
+speedup v3 vs v1: 2.02x  v3 vs v2: 1.05x  v4 vs v3: 1.00x
+speedup v3 vs v2 (both pretransposed K): 1.01x
+speedup v5 vs v1: 1.99x  v5 vs v2: 1.03x  v5 vs v3: 0.98x  v5p vs v1: 2.01x  v5p vs v4: 0.99x
+speedup vs cpu: v5 kernel 36.62x  v5 e2e pinned 1.93x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=32 H=32 L_max=2048 D=256 seed=1 P=8 splits=2 tokens=32430 reps=20 warmup=5 rel_l2 v1=5.744e-07 v2=4.416e-07 v2_kt=4.546e-07 v3=4.546e-07 v4=4.546e-07 v5=5.009e-07 v5p=5.037e-07 PASS
+v0  cpu_ref        median  535.5642 ms  min  532.0959  max  541.8022  std   3.0886      1.98 GFLOP/s      3.97 GB/s
+v1  kernels        median   15.2808 ms  min   15.2548  max   15.3642  std   0.0339     69.54 GFLOP/s    139.22 GB/s
+v2  kernels        median    8.5791 ms  min    8.5689  max    8.5842  std   0.0044    123.87 GFLOP/s    247.98 GB/s
+v2  kernels_kt     median    8.7941 ms  min    8.7910  max    8.8077  std   0.0048    120.84 GFLOP/s    241.92 GB/s
+v3  kernels_kt     median    8.6292 ms  min    8.6179  max    8.6476  std   0.0087    123.15 GFLOP/s    246.54 GB/s
+v4  kernels_p8     median   10.4888 ms  min   10.2318  max   10.5933  std   0.0750    101.31 GFLOP/s    202.83 GB/s
+v5  fused_s2       median    8.2057 ms  min    8.2010  max    8.2227  std   0.0065    129.50 GFLOP/s    259.26 GB/s
+v5p fused_p8_s2    median    8.7992 ms  min    8.7265  max    8.8279  std   0.0319    120.77 GFLOP/s    241.78 GB/s
+v5  e2e_pinned     median  168.2453 ms  min  168.2107  max  168.2892  std   0.0189      6.32 GFLOP/s     25.54 GB/s
+speedup v3 vs v1: 1.77x  v3 vs v2: 0.99x  v4 vs v3: 0.82x
+speedup v3 vs v2 (both pretransposed K): 1.02x
+speedup v5 vs v1: 1.86x  v5 vs v2: 1.05x  v5 vs v3: 1.05x  v5p vs v1: 1.74x  v5p vs v4: 1.19x
+speedup vs cpu: v5 kernel 65.27x  v5 e2e pinned 3.18x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=32 H=32 L_max=2048 D=256 seed=1 P=16 splits=2 tokens=32430 reps=20 warmup=5 rel_l2 v1=5.744e-07 v2=4.416e-07 v2_kt=4.546e-07 v3=4.546e-07 v4=4.546e-07 v5=5.009e-07 v5p=5.037e-07 PASS
+v0  cpu_ref        median  522.9243 ms  min  519.5357  max  526.1833  std   1.8779      2.03 GFLOP/s      4.07 GB/s
+v1  kernels        median   15.2991 ms  min   15.2267  max   15.3559  std   0.0369     69.46 GFLOP/s    139.06 GB/s
+v2  kernels        median    8.5750 ms  min    8.5696  max    8.5924  std   0.0068    123.93 GFLOP/s    248.10 GB/s
+v2  kernels_kt     median    8.7941 ms  min    8.7868  max    8.7992  std   0.0043    120.84 GFLOP/s    241.92 GB/s
+v3  kernels_kt     median    8.6292 ms  min    8.6159  max    8.6405  std   0.0073    123.15 GFLOP/s    246.54 GB/s
+v4  kernels_p16    median    8.7203 ms  min    8.6928  max    9.6041  std   0.1986    121.86 GFLOP/s    243.96 GB/s
+v5  fused_s2       median    8.2043 ms  min    8.1992  max    8.2176  std   0.0045    129.53 GFLOP/s    259.31 GB/s
+v5p fused_p16_s2   median    8.2284 ms  min    8.1940  max    8.2534  std   0.0183    129.15 GFLOP/s    258.55 GB/s
+v5  e2e_pinned     median  168.2547 ms  min  168.2161  max  168.3076  std   0.0242      6.32 GFLOP/s     25.54 GB/s
+speedup v3 vs v1: 1.77x  v3 vs v2: 0.99x  v4 vs v3: 0.99x
+speedup v3 vs v2 (both pretransposed K): 1.02x
+speedup v5 vs v1: 1.86x  v5 vs v2: 1.05x  v5 vs v3: 1.05x  v5p vs v1: 1.86x  v5p vs v4: 1.06x
+speedup vs cpu: v5 kernel 63.74x  v5 e2e pinned 3.11x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=32 H=32 L_max=2048 D=256 seed=1 P=32 splits=2 tokens=32430 reps=20 warmup=5 rel_l2 v1=5.744e-07 v2=4.416e-07 v2_kt=4.546e-07 v3=4.546e-07 v4=4.546e-07 v5=5.009e-07 v5p=5.037e-07 PASS
+v0  cpu_ref        median  523.3490 ms  min  521.0224  max  528.8338  std   2.1088      2.03 GFLOP/s      4.07 GB/s
+v1  kernels        median   15.2991 ms  min   15.2444  max   15.3742  std   0.0334     69.46 GFLOP/s    139.06 GB/s
+v2  kernels        median    8.5765 ms  min    8.5678  max    8.5883  std   0.0048    123.90 GFLOP/s    248.05 GB/s
+v2  kernels_kt     median    8.7946 ms  min    8.7890  max    8.8064  std   0.0047    120.83 GFLOP/s    241.90 GB/s
+v3  kernels_kt     median    8.6251 ms  min    8.6179  max    8.6364  std   0.0050    123.21 GFLOP/s    246.65 GB/s
+v4  kernels_p32    median    8.4208 ms  min    8.4091  max    9.8191  std   0.3157    126.20 GFLOP/s    252.64 GB/s
+v5  fused_s2       median    8.2033 ms  min    8.1989  max    8.2218  std   0.0052    129.54 GFLOP/s    259.34 GB/s
+v5p fused_p32_s2   median    8.1372 ms  min    8.1336  max    8.1428  std   0.0022    130.59 GFLOP/s    261.45 GB/s
+v5  e2e_pinned     median  168.2503 ms  min  168.2362  max  168.2899  std   0.0159      6.32 GFLOP/s     25.54 GB/s
+speedup v3 vs v1: 1.77x  v3 vs v2: 0.99x  v4 vs v3: 1.02x
+speedup v3 vs v2 (both pretransposed K): 1.02x
+speedup v5 vs v1: 1.86x  v5 vs v2: 1.05x  v5 vs v3: 1.05x  v5p vs v1: 1.88x  v5p vs v4: 1.03x
+speedup vs cpu: v5 kernel 63.80x  v5 e2e pinned 3.11x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=32 H=32 L_max=2048 D=256 seed=1 P=64 splits=2 tokens=32430 reps=20 warmup=5 rel_l2 v1=5.744e-07 v2=4.416e-07 v2_kt=4.546e-07 v3=4.546e-07 v4=4.546e-07 v5=5.009e-07 v5p=5.037e-07 PASS
+v0  cpu_ref        median  526.0612 ms  min  522.3926  max  531.7190  std   2.8997      2.02 GFLOP/s      4.04 GB/s
+v1  kernels        median   15.2899 ms  min   15.2013  max   15.3537  std   0.0386     69.50 GFLOP/s    139.14 GB/s
+v2  kernels        median    8.5764 ms  min    8.5709  max    8.5851  std   0.0046    123.91 GFLOP/s    248.06 GB/s
+v2  kernels_kt     median    8.7960 ms  min    8.7849  max    8.8033  std   0.0052    120.81 GFLOP/s    241.86 GB/s
+v3  kernels_kt     median    8.6297 ms  min    8.6149  max    8.6456  std   0.0073    123.14 GFLOP/s    246.52 GB/s
+v4  kernels_p64    median    8.4248 ms  min    8.3712  max    9.7636  std   0.3565    126.14 GFLOP/s    252.52 GB/s
+v5  fused_s2       median    8.2078 ms  min    8.2012  max    8.2148  std   0.0042    129.47 GFLOP/s    259.20 GB/s
+v5p fused_p64_s2   median    8.4188 ms  min    8.4132  max    8.4398  std   0.0066    126.22 GFLOP/s    252.70 GB/s
+v5  e2e_pinned     median  168.2606 ms  min  168.2250  max  168.3209  std   0.0298      6.32 GFLOP/s     25.54 GB/s
+speedup v3 vs v1: 1.77x  v3 vs v2: 0.99x  v4 vs v3: 1.02x
+speedup v3 vs v2 (both pretransposed K): 1.02x
+speedup v5 vs v1: 1.86x  v5 vs v2: 1.04x  v5 vs v3: 1.05x  v5p vs v1: 1.82x  v5p vs v4: 1.00x
+speedup vs cpu: v5 kernel 64.09x  v5 e2e pinned 3.13x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=1 H=32 L_max=4096 D=128 seed=1 P=16 splits=1 tokens=4096 reps=20 warmup=5 rel_l2 v1=1.535e-06 v2=1.160e-06 v2_kt=1.156e-06 v3=1.156e-06 v4=1.156e-06 v5=1.533e-06 v5p=1.509e-06 PASS
+v0  cpu_ref        median   31.1045 ms  min   30.0729  max   31.9000  std   0.5929      2.16 GFLOP/s      4.32 GB/s
+v1  kernels        median    1.4954 ms  min    1.4899  max    1.4989  std   0.0024     44.88 GFLOP/s     89.78 GB/s
+v2  kernels        median    0.5617 ms  min    0.5591  max    0.5672  std   0.0021    119.48 GFLOP/s    239.02 GB/s
+v2  kernels_kt     median    0.5713 ms  min    0.5683  max    0.5745  std   0.0017    117.46 GFLOP/s    234.99 GB/s
+v3  kernels_kt     median    0.5652 ms  min    0.5622  max    0.5673  std   0.0013    118.72 GFLOP/s    237.51 GB/s
+v4  kernels_p16    median    0.7316 ms  min    0.7291  max    0.7342  std   0.0012     91.72 GFLOP/s    183.49 GB/s
+v5  fused_s1       median    1.3951 ms  min    1.3916  max    1.3977  std   0.0013     48.10 GFLOP/s     96.23 GB/s
+v5p fused_p16_s1   median    1.2932 ms  min    1.2902  max    1.2983  std   0.0020     51.89 GFLOP/s    103.81 GB/s
+v5  e2e_pinned     median    6.4222 ms  min    6.4162  max    6.4275  std   0.0024     10.45 GFLOP/s     20.90 GB/s
+speedup v3 vs v1: 2.65x  v3 vs v2: 0.99x  v4 vs v3: 0.77x
+speedup v3 vs v2 (both pretransposed K): 1.01x
+speedup v5 vs v1: 1.07x  v5 vs v2: 0.40x  v5 vs v3: 0.41x  v5p vs v1: 1.16x  v5p vs v4: 0.57x
+speedup vs cpu: v5 kernel 22.30x  v5 e2e pinned 4.84x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=1 H=32 L_max=4096 D=128 seed=1 P=16 splits=2 tokens=4096 reps=20 warmup=5 rel_l2 v1=1.535e-06 v2=1.160e-06 v2_kt=1.156e-06 v3=1.156e-06 v4=1.156e-06 v5=9.388e-07 v5p=9.411e-07 PASS
+v0  cpu_ref        median   29.6583 ms  min   29.0065  max   31.5301  std   0.9218      2.26 GFLOP/s      4.53 GB/s
+v1  kernels        median    1.4950 ms  min    1.4909  max    1.5022  std   0.0026     44.89 GFLOP/s     89.80 GB/s
+v2  kernels        median    0.5631 ms  min    0.5600  max    0.5663  std   0.0016    119.17 GFLOP/s    238.40 GB/s
+v2  kernels_kt     median    0.5714 ms  min    0.5693  max    0.5734  std   0.0012    117.45 GFLOP/s    234.95 GB/s
+v3  kernels_kt     median    0.5648 ms  min    0.5630  max    0.5683  std   0.0017    118.83 GFLOP/s    237.71 GB/s
+v4  kernels_p16    median    0.7322 ms  min    0.7301  max    0.7332  std   0.0009     91.66 GFLOP/s    183.36 GB/s
+v5  fused_s2       median    0.7454 ms  min    0.7424  max    0.7496  std   0.0021     90.03 GFLOP/s    180.11 GB/s
+v5p fused_p16_s2   median    0.7112 ms  min    0.7066  max    0.7156  std   0.0021     94.36 GFLOP/s    188.77 GB/s
+v5  e2e_pinned     median    5.7659 ms  min    5.7569  max    5.7826  std   0.0051     11.64 GFLOP/s     23.28 GB/s
+speedup v3 vs v1: 2.65x  v3 vs v2: 1.00x  v4 vs v3: 0.77x
+speedup v3 vs v2 (both pretransposed K): 1.01x
+speedup v5 vs v1: 2.01x  v5 vs v2: 0.76x  v5 vs v3: 0.76x  v5p vs v1: 2.10x  v5p vs v4: 1.03x
+speedup vs cpu: v5 kernel 39.79x  v5 e2e pinned 5.14x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=1 H=32 L_max=4096 D=128 seed=1 P=16 splits=4 tokens=4096 reps=20 warmup=5 rel_l2 v1=1.535e-06 v2=1.160e-06 v2_kt=1.156e-06 v3=1.156e-06 v4=1.156e-06 v5=6.183e-07 v5p=6.160e-07 PASS
+v0  cpu_ref        median   30.6779 ms  min   30.1712  max   31.3933  std   0.3615      2.19 GFLOP/s      4.38 GB/s
+v1  kernels        median    1.4959 ms  min    1.4899  max    1.5024  std   0.0032     44.86 GFLOP/s     89.75 GB/s
+v2  kernels        median    0.5632 ms  min    0.5612  max    0.5663  std   0.0013    119.16 GFLOP/s    238.37 GB/s
+v2  kernels_kt     median    0.5708 ms  min    0.5692  max    0.5745  std   0.0015    117.56 GFLOP/s    235.18 GB/s
+v3  kernels_kt     median    0.5650 ms  min    0.5632  max    0.5673  std   0.0012    118.77 GFLOP/s    237.60 GB/s
+v4  kernels_p16    median    0.7316 ms  min    0.7301  max    0.7332  std   0.0010     91.73 GFLOP/s    183.50 GB/s
+v5  fused_s4       median    0.5304 ms  min    0.5283  max    0.5325  std   0.0014    126.52 GFLOP/s    253.10 GB/s
+v5p fused_p16_s4   median    0.5341 ms  min    0.5315  max    0.5386  std   0.0018    125.66 GFLOP/s    251.38 GB/s
+v5  e2e_pinned     median    5.5310 ms  min    5.5296  max    5.5451  std   0.0046     12.13 GFLOP/s     24.27 GB/s
+speedup v3 vs v1: 2.65x  v3 vs v2: 1.00x  v4 vs v3: 0.77x
+speedup v3 vs v2 (both pretransposed K): 1.01x
+speedup v5 vs v1: 2.82x  v5 vs v2: 1.06x  v5 vs v3: 1.07x  v5p vs v1: 2.80x  v5p vs v4: 1.37x
+speedup vs cpu: v5 kernel 57.84x  v5 e2e pinned 5.55x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=1 H=32 L_max=4096 D=128 seed=1 P=16 splits=8 tokens=4096 reps=20 warmup=5 rel_l2 v1=1.535e-06 v2=1.160e-06 v2_kt=1.156e-06 v3=1.156e-06 v4=1.156e-06 v5=4.331e-07 v5p=4.382e-07 PASS
+v0  cpu_ref        median   30.4915 ms  min   29.6307  max   30.9873  std   0.4187      2.20 GFLOP/s      4.40 GB/s
+v1  kernels        median    1.4945 ms  min    1.4909  max    1.4992  std   0.0026     44.90 GFLOP/s     89.83 GB/s
+v2  kernels        median    0.5633 ms  min    0.5612  max    0.5652  std   0.0013    119.14 GFLOP/s    238.34 GB/s
+v2  kernels_kt     median    0.5704 ms  min    0.5673  max    0.5734  std   0.0015    117.66 GFLOP/s    235.38 GB/s
+v3  kernels_kt     median    0.5642 ms  min    0.5630  max    0.5673  std   0.0012    118.94 GFLOP/s    237.94 GB/s
+v4  kernels_p16    median    0.7313 ms  min    0.7291  max    0.7332  std   0.0011     91.77 GFLOP/s    183.57 GB/s
+v5  fused_s8       median    0.5213 ms  min    0.5202  max    0.5232  std   0.0008    128.73 GFLOP/s    257.52 GB/s
+v5p fused_p16_s8   median    0.5227 ms  min    0.5212  max    0.5250  std   0.0013    128.38 GFLOP/s    256.82 GB/s
+v5  e2e_pinned     median    5.5057 ms  min    5.4985  max    5.5222  std   0.0052     12.19 GFLOP/s     24.38 GB/s
+speedup v3 vs v1: 2.65x  v3 vs v2: 1.00x  v4 vs v3: 0.77x
+speedup v3 vs v2 (both pretransposed K): 1.01x
+speedup v5 vs v1: 2.87x  v5 vs v2: 1.08x  v5 vs v3: 1.08x  v5p vs v1: 2.86x  v5p vs v4: 1.40x
+speedup vs cpu: v5 kernel 58.49x  v5 e2e pinned 5.54x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=1 H=32 L_max=4096 D=128 seed=1 P=16 splits=16 tokens=4096 reps=20 warmup=5 rel_l2 v1=1.535e-06 v2=1.160e-06 v2_kt=1.156e-06 v3=1.156e-06 v4=1.156e-06 v5=3.237e-07 v5p=3.220e-07 PASS
+v0  cpu_ref        median   30.2855 ms  min   29.7842  max   32.3374  std   0.8050      2.22 GFLOP/s      4.43 GB/s
+v1  kernels        median    1.4946 ms  min    1.4919  max    1.4981  std   0.0018     44.90 GFLOP/s     89.83 GB/s
+v2  kernels        median    0.5622 ms  min    0.5601  max    0.5664  std   0.0017    119.37 GFLOP/s    238.79 GB/s
+v2  kernels_kt     median    0.5712 ms  min    0.5683  max    0.5745  std   0.0015    117.48 GFLOP/s    235.01 GB/s
+v3  kernels_kt     median    0.5652 ms  min    0.5622  max    0.5676  std   0.0016    118.72 GFLOP/s    237.51 GB/s
+v4  kernels_p16    median    0.7322 ms  min    0.7300  max    0.7341  std   0.0010     91.66 GFLOP/s    183.36 GB/s
+v5  fused_s16      median    0.5202 ms  min    0.5192  max    0.5212  std   0.0005    129.01 GFLOP/s    258.08 GB/s
+v5p fused_p16_s16  median    0.5220 ms  min    0.5211  max    0.5225  std   0.0005    128.57 GFLOP/s    257.21 GB/s
+v5  e2e_pinned     median    5.5046 ms  min    5.4989  max    5.5192  std   0.0044     12.19 GFLOP/s     24.39 GB/s
+speedup v3 vs v1: 2.64x  v3 vs v2: 0.99x  v4 vs v3: 0.77x
+speedup v3 vs v2 (both pretransposed K): 1.01x
+speedup v5 vs v1: 2.87x  v5 vs v2: 1.08x  v5 vs v3: 1.09x  v5p vs v1: 2.86x  v5p vs v4: 1.40x
+speedup vs cpu: v5 kernel 58.22x  v5 e2e pinned 5.50x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=4 H=32 L_max=4096 D=128 seed=1 P=16 splits=1 tokens=9410 reps=20 warmup=5 rel_l2 v1=6.137e-07 v2=4.901e-07 v2_kt=4.928e-07 v3=4.928e-07 v4=4.928e-07 v5=5.995e-07 v5p=6.006e-07 PASS
+v0  cpu_ref        median   66.8886 ms  min   66.3992  max   69.7764  std   1.0001      2.30 GFLOP/s      4.61 GB/s
+v1  kernels        median    3.2496 ms  min    3.1918  max    3.2809  std   0.0284     47.44 GFLOP/s     94.93 GB/s
+v2  kernels        median    1.2293 ms  min    1.2268  max    1.2306  std   0.0012    125.42 GFLOP/s    250.94 GB/s
+v2  kernels_kt     median    1.2493 ms  min    1.2470  max    1.2513  std   0.0011    123.41 GFLOP/s    246.92 GB/s
+v3  kernels_kt     median    1.2338 ms  min    1.2319  max    1.2357  std   0.0010    124.96 GFLOP/s    250.02 GB/s
+v4  kernels_p16    median    1.3163 ms  min    1.3126  max    1.3199  std   0.0023    117.12 GFLOP/s    234.35 GB/s
+v5  fused_s1       median    1.5731 ms  min    1.5634  max    1.5790  std   0.0043     98.01 GFLOP/s    196.10 GB/s
+v5p fused_p16_s1   median    1.5154 ms  min    1.5073  max    1.5204  std   0.0038    101.74 GFLOP/s    203.56 GB/s
+v5  e2e_pinned     median   21.5801 ms  min   21.5684  max   21.5989  std   0.0089      7.14 GFLOP/s     24.88 GB/s
+speedup v3 vs v1: 2.63x  v3 vs v2: 1.00x  v4 vs v3: 0.94x
+speedup v3 vs v2 (both pretransposed K): 1.01x
+speedup v5 vs v1: 2.07x  v5 vs v2: 0.78x  v5 vs v3: 0.78x  v5p vs v1: 2.14x  v5p vs v4: 0.87x
+speedup vs cpu: v5 kernel 42.52x  v5 e2e pinned 3.10x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=4 H=32 L_max=4096 D=128 seed=1 P=16 splits=2 tokens=9410 reps=20 warmup=5 rel_l2 v1=6.137e-07 v2=4.901e-07 v2_kt=4.928e-07 v3=4.928e-07 v4=4.928e-07 v5=5.091e-07 v5p=5.079e-07 PASS
+v0  cpu_ref        median   67.8150 ms  min   66.4923  max   69.6718  std   0.9890      2.27 GFLOP/s      4.55 GB/s
+v1  kernels        median    3.2154 ms  min    3.1826  max    3.2829  std   0.0330     47.95 GFLOP/s     95.94 GB/s
+v2  kernels        median    1.2288 ms  min    1.2266  max    1.2328  std   0.0017    125.47 GFLOP/s    251.04 GB/s
+v2  kernels_kt     median    1.2502 ms  min    1.2490  max    1.2513  std   0.0007    123.32 GFLOP/s    246.75 GB/s
+v3  kernels_kt     median    1.2349 ms  min    1.2327  max    1.2390  std   0.0015    124.85 GFLOP/s    249.80 GB/s
+v4  kernels_p16    median    1.3169 ms  min    1.3128  max    1.3189  std   0.0016    117.08 GFLOP/s    234.25 GB/s
+v5  fused_s2       median    1.2042 ms  min    1.2001  max    1.2073  std   0.0019    128.03 GFLOP/s    256.16 GB/s
+v5p fused_p16_s2   median    1.2104 ms  min    1.2052  max    1.2155  std   0.0029    127.38 GFLOP/s    254.86 GB/s
+v5  e2e_pinned     median   21.2082 ms  min   21.2052  max   21.2355  std   0.0086      7.27 GFLOP/s     25.32 GB/s
+speedup v3 vs v1: 2.60x  v3 vs v2: 1.00x  v4 vs v3: 0.94x
+speedup v3 vs v2 (both pretransposed K): 1.01x
+speedup v5 vs v1: 2.67x  v5 vs v2: 1.02x  v5 vs v3: 1.03x  v5p vs v1: 2.66x  v5p vs v4: 1.09x
+speedup vs cpu: v5 kernel 56.31x  v5 e2e pinned 3.20x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=4 H=32 L_max=4096 D=128 seed=1 P=16 splits=4 tokens=9410 reps=20 warmup=5 rel_l2 v1=6.137e-07 v2=4.901e-07 v2_kt=4.928e-07 v3=4.928e-07 v4=4.928e-07 v5=4.574e-07 v5p=4.550e-07 PASS
+v0  cpu_ref        median   66.2546 ms  min   65.5827  max   67.3625  std   0.5425      2.33 GFLOP/s      4.66 GB/s
+v1  kernels        median    3.1980 ms  min    3.1764  max    3.2758  std   0.0349     48.21 GFLOP/s     96.46 GB/s
+v2  kernels        median    1.2288 ms  min    1.2257  max    1.2308  std   0.0014    125.47 GFLOP/s    251.04 GB/s
+v2  kernels_kt     median    1.2493 ms  min    1.2473  max    1.2646  std   0.0035    123.41 GFLOP/s    246.92 GB/s
+v3  kernels_kt     median    1.2339 ms  min    1.2311  max    1.2370  std   0.0013    124.95 GFLOP/s    250.00 GB/s
+v4  kernels_p16    median    1.3163 ms  min    1.3126  max    1.3210  std   0.0020    117.12 GFLOP/s    234.35 GB/s
+v5  fused_s4       median    1.1848 ms  min    1.1837  max    1.1868  std   0.0009    130.13 GFLOP/s    260.37 GB/s
+v5p fused_p16_s4   median    1.1899 ms  min    1.1878  max    1.1942  std   0.0018    129.57 GFLOP/s    259.25 GB/s
+v5  e2e_pinned     median   21.1960 ms  min   21.1909  max   21.2275  std   0.0098      7.27 GFLOP/s     25.34 GB/s
+speedup v3 vs v1: 2.59x  v3 vs v2: 1.00x  v4 vs v3: 0.94x
+speedup v3 vs v2 (both pretransposed K): 1.01x
+speedup v5 vs v1: 2.70x  v5 vs v2: 1.04x  v5 vs v3: 1.04x  v5p vs v1: 2.69x  v5p vs v4: 1.11x
+speedup vs cpu: v5 kernel 55.92x  v5 e2e pinned 3.13x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=4 H=32 L_max=4096 D=128 seed=1 P=16 splits=8 tokens=9410 reps=20 warmup=5 rel_l2 v1=6.137e-07 v2=4.901e-07 v2_kt=4.928e-07 v3=4.928e-07 v4=4.928e-07 v5=3.925e-07 v5p=3.914e-07 PASS
+v0  cpu_ref        median   67.5512 ms  min   66.1704  max   68.8765  std   0.8653      2.28 GFLOP/s      4.57 GB/s
+v1  kernels        median    3.2051 ms  min    3.1803  max    3.2778  std   0.0360     48.10 GFLOP/s     96.25 GB/s
+v2  kernels        median    1.2297 ms  min    1.2268  max    1.2319  std   0.0016    125.37 GFLOP/s    250.85 GB/s
+v2  kernels_kt     median    1.2497 ms  min    1.2483  max    1.2687  std   0.0043    123.37 GFLOP/s    246.84 GB/s
+v3  kernels_kt     median    1.2339 ms  min    1.2319  max    1.2369  std   0.0013    124.95 GFLOP/s    250.00 GB/s
+v4  kernels_p16    median    1.3148 ms  min    1.3117  max    1.3189  std   0.0017    117.26 GFLOP/s    234.62 GB/s
+v5  fused_s8       median    1.1858 ms  min    1.1848  max    1.1899  std   0.0013    130.02 GFLOP/s    260.15 GB/s
+v5p fused_p16_s8   median    1.1924 ms  min    1.1896  max    1.1962  std   0.0017    129.29 GFLOP/s    258.69 GB/s
+v5  e2e_pinned     median   21.1953 ms  min   21.1906  max   21.2125  std   0.0072      7.27 GFLOP/s     25.34 GB/s
+speedup v3 vs v1: 2.60x  v3 vs v2: 1.00x  v4 vs v3: 0.94x
+speedup v3 vs v2 (both pretransposed K): 1.01x
+speedup v5 vs v1: 2.70x  v5 vs v2: 1.04x  v5 vs v3: 1.04x  v5p vs v1: 2.69x  v5p vs v4: 1.10x
+speedup vs cpu: v5 kernel 56.97x  v5 e2e pinned 3.19x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=4 H=32 L_max=4096 D=128 seed=1 P=16 splits=16 tokens=9410 reps=20 warmup=5 rel_l2 v1=6.137e-07 v2=4.901e-07 v2_kt=4.928e-07 v3=4.928e-07 v4=4.928e-07 v5=3.590e-07 v5p=3.575e-07 PASS
+v0  cpu_ref        median   67.5135 ms  min   66.1324  max   69.1971  std   0.9257      2.28 GFLOP/s      4.57 GB/s
+v1  kernels        median    3.2409 ms  min    3.1754  max    3.2686  std   0.0314     47.57 GFLOP/s     95.18 GB/s
+v2  kernels        median    1.2288 ms  min    1.2268  max    1.2329  std   0.0016    125.47 GFLOP/s    251.04 GB/s
+v2  kernels_kt     median    1.2493 ms  min    1.2481  max    1.2521  std   0.0011    123.41 GFLOP/s    246.92 GB/s
+v3  kernels_kt     median    1.2347 ms  min    1.2319  max    1.2369  std   0.0016    124.87 GFLOP/s    249.84 GB/s
+v4  kernels_p16    median    1.3158 ms  min    1.3117  max    1.3199  std   0.0025    117.17 GFLOP/s    234.43 GB/s
+v5  fused_s16      median    1.1919 ms  min    1.1909  max    1.1960  std   0.0011    129.35 GFLOP/s    258.80 GB/s
+v5p fused_p16_s16  median    1.2022 ms  min    1.1981  max    1.2063  std   0.0023    128.25 GFLOP/s    256.60 GB/s
+v5  e2e_pinned     median   21.2064 ms  min   21.1986  max   21.2387  std   0.0102      7.27 GFLOP/s     25.32 GB/s
+speedup v3 vs v1: 2.62x  v3 vs v2: 1.00x  v4 vs v3: 0.94x
+speedup v3 vs v2 (both pretransposed K): 1.01x
+speedup v5 vs v1: 2.72x  v5 vs v2: 1.03x  v5 vs v3: 1.04x  v5p vs v1: 2.70x  v5p vs v4: 1.09x
+speedup vs cpu: v5 kernel 56.64x  v5 e2e pinned 3.18x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=32 H=32 L_max=4096 D=128 seed=1 P=16 splits=1 tokens=71342 reps=20 warmup=5 rel_l2 v1=6.625e-07 v2=5.132e-07 v2_kt=5.189e-07 v3=5.189e-07 v4=5.189e-07 v5=6.598e-07 v5p=6.596e-07 PASS
+v0  cpu_ref        median  483.2475 ms  min  481.1160  max  488.3054  std   2.0680      2.42 GFLOP/s      4.84 GB/s
+v1  kernels        median   15.5162 ms  min   15.4296  max   15.6539  std   0.0604     75.33 GFLOP/s    150.73 GB/s
+v2  kernels        median    9.4879 ms  min    9.4730  max    9.5007  std   0.0080    123.20 GFLOP/s    246.50 GB/s
+v2  kernels_kt     median    9.6594 ms  min    9.6471  max    9.6704  std   0.0053    121.01 GFLOP/s    242.13 GB/s
+v3  kernels_kt     median    9.4972 ms  min    9.4871  max    9.5334  std   0.0128    123.08 GFLOP/s    246.26 GB/s
+v4  kernels_p16    median    9.6366 ms  min    9.6215  max   10.2595  std   0.1395    121.29 GFLOP/s    242.70 GB/s
+v5  fused_s1       median    9.0929 ms  min    9.0849  max    9.1044  std   0.0051    128.55 GFLOP/s    257.21 GB/s
+v5p fused_p16_s1   median    9.1709 ms  min    9.1443  max    9.2150  std   0.0187    127.45 GFLOP/s    255.02 GB/s
+v5  e2e_pinned     median  169.0652 ms  min  169.0427  max  169.1122  std   0.0171      6.91 GFLOP/s     25.41 GB/s
+speedup v3 vs v1: 1.63x  v3 vs v2: 1.00x  v4 vs v3: 0.99x
+speedup v3 vs v2 (both pretransposed K): 1.02x
+speedup v5 vs v1: 1.71x  v5 vs v2: 1.04x  v5 vs v3: 1.04x  v5p vs v1: 1.69x  v5p vs v4: 1.05x
+speedup vs cpu: v5 kernel 53.15x  v5 e2e pinned 2.86x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=32 H=32 L_max=4096 D=128 seed=1 P=16 splits=2 tokens=71342 reps=20 warmup=5 rel_l2 v1=6.625e-07 v2=5.132e-07 v2_kt=5.189e-07 v3=5.189e-07 v4=5.189e-07 v5=5.520e-07 v5p=5.511e-07 PASS
+v0  cpu_ref        median  482.4508 ms  min  479.8853  max  486.7382  std   2.5794      2.42 GFLOP/s      4.85 GB/s
+v1  kernels        median   15.4926 ms  min   15.4345  max   15.6385  std   0.0628     75.45 GFLOP/s    150.96 GB/s
+v2  kernels        median    9.4883 ms  min    9.4761  max    9.5058  std   0.0071    123.19 GFLOP/s    246.49 GB/s
+v2  kernels_kt     median    9.6588 ms  min    9.6512  max    9.6707  std   0.0048    121.02 GFLOP/s    242.14 GB/s
+v3  kernels_kt     median    9.4980 ms  min    9.4866  max    9.5334  std   0.0114    123.06 GFLOP/s    246.24 GB/s
+v4  kernels_p16    median    9.6323 ms  min    9.6214  max   10.1437  std   0.1144    121.35 GFLOP/s    242.81 GB/s
+v5  fused_s2       median    8.9878 ms  min    8.9805  max    8.9969  std   0.0041    130.05 GFLOP/s    260.22 GB/s
+v5p fused_p16_s2   median    9.0757 ms  min    9.0501  max    9.0972  std   0.0134    128.79 GFLOP/s    257.70 GB/s
+v5  e2e_pinned     median  168.9778 ms  min  168.9452  max  169.0333  std   0.0231      6.92 GFLOP/s     25.42 GB/s
+speedup v3 vs v1: 1.63x  v3 vs v2: 1.00x  v4 vs v3: 0.99x
+speedup v3 vs v2 (both pretransposed K): 1.02x
+speedup v5 vs v1: 1.72x  v5 vs v2: 1.06x  v5 vs v3: 1.06x  v5p vs v1: 1.71x  v5p vs v4: 1.06x
+speedup vs cpu: v5 kernel 53.68x  v5 e2e pinned 2.86x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=32 H=32 L_max=4096 D=128 seed=1 P=16 splits=4 tokens=71342 reps=20 warmup=5 rel_l2 v1=6.625e-07 v2=5.132e-07 v2_kt=5.189e-07 v3=5.189e-07 v4=5.189e-07 v5=4.707e-07 v5p=4.693e-07 PASS
+v0  cpu_ref        median  497.3399 ms  min  494.9674  max  504.0919  std   2.9691      2.35 GFLOP/s      4.70 GB/s
+v1  kernels        median   15.5007 ms  min   15.4204  max   15.6416  std   0.0639     75.41 GFLOP/s    150.88 GB/s
+v2  kernels        median    9.4894 ms  min    9.4700  max    9.4976  std   0.0076    123.18 GFLOP/s    246.46 GB/s
+v2  kernels_kt     median    9.6584 ms  min    9.6489  max    9.6758  std   0.0080    121.02 GFLOP/s    242.15 GB/s
+v3  kernels_kt     median    9.4975 ms  min    9.4833  max    9.5242  std   0.0102    123.07 GFLOP/s    246.25 GB/s
+v4  kernels_p16    median    9.6367 ms  min    9.6246  max   10.1722  std   0.1201    121.29 GFLOP/s    242.70 GB/s
+v5  fused_s4       median    8.9854 ms  min    8.9795  max    8.9938  std   0.0034    130.09 GFLOP/s    260.29 GB/s
+v5p fused_p16_s4   median    9.0609 ms  min    9.0263  max    9.0972  std   0.0209    129.00 GFLOP/s    258.12 GB/s
+v5  e2e_pinned     median  168.9843 ms  min  168.9536  max  169.0353  std   0.0239      6.92 GFLOP/s     25.42 GB/s
+speedup v3 vs v1: 1.63x  v3 vs v2: 1.00x  v4 vs v3: 0.99x
+speedup v3 vs v2 (both pretransposed K): 1.02x
+speedup v5 vs v1: 1.73x  v5 vs v2: 1.06x  v5 vs v3: 1.06x  v5p vs v1: 1.71x  v5p vs v4: 1.06x
+speedup vs cpu: v5 kernel 55.35x  v5 e2e pinned 2.94x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=32 H=32 L_max=4096 D=128 seed=1 P=16 splits=8 tokens=71342 reps=20 warmup=5 rel_l2 v1=6.625e-07 v2=5.132e-07 v2_kt=5.189e-07 v3=5.189e-07 v4=5.189e-07 v5=3.832e-07 v5p=3.816e-07 PASS
+v0  cpu_ref        median  494.3033 ms  min  485.0049  max  498.8296  std   3.6397      2.36 GFLOP/s      4.73 GB/s
+v1  kernels        median   15.5146 ms  min   15.4440  max   15.6516  std   0.0534     75.34 GFLOP/s    150.75 GB/s
+v2  kernels        median    9.4898 ms  min    9.4761  max    9.4976  std   0.0064    123.17 GFLOP/s    246.45 GB/s
+v2  kernels_kt     median    9.6589 ms  min    9.6489  max    9.6676  std   0.0049    121.01 GFLOP/s    242.14 GB/s
+v3  kernels_kt     median    9.5022 ms  min    9.4922  max    9.5498  std   0.0124    123.01 GFLOP/s    246.13 GB/s
+v4  kernels_p16    median    9.6316 ms  min    9.6224  max   10.1908  std   0.1247    121.36 GFLOP/s    242.82 GB/s
+v5  fused_s8       median    8.9754 ms  min    8.9610  max    9.0051  std   0.0106    130.23 GFLOP/s    260.58 GB/s
+v5p fused_p16_s8   median    9.0423 ms  min    9.0305  max    9.0522  std   0.0065    129.27 GFLOP/s    258.65 GB/s
+v5  e2e_pinned     median  168.9730 ms  min  168.9389  max  169.0158  std   0.0206      6.92 GFLOP/s     25.42 GB/s
+speedup v3 vs v1: 1.63x  v3 vs v2: 1.00x  v4 vs v3: 0.99x
+speedup v3 vs v2 (both pretransposed K): 1.02x
+speedup v5 vs v1: 1.73x  v5 vs v2: 1.06x  v5 vs v3: 1.06x  v5p vs v1: 1.72x  v5p vs v4: 1.07x
+speedup vs cpu: v5 kernel 55.07x  v5 e2e pinned 2.93x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=32 H=32 L_max=4096 D=128 seed=1 P=16 splits=16 tokens=71342 reps=20 warmup=5 rel_l2 v1=6.625e-07 v2=5.132e-07 v2_kt=5.189e-07 v3=5.189e-07 v4=5.189e-07 v5=3.120e-07 v5p=3.111e-07 PASS
+v0  cpu_ref        median  498.5738 ms  min  495.2352  max  502.6899  std   2.3946      2.34 GFLOP/s      4.69 GB/s
+v1  kernels        median   15.5187 ms  min   15.4103  max   15.6590  std   0.0655     75.32 GFLOP/s    150.71 GB/s
+v2  kernels        median    9.4878 ms  min    9.4751  max    9.5017  std   0.0068    123.20 GFLOP/s    246.50 GB/s
+v2  kernels_kt     median    9.6573 ms  min    9.6481  max    9.6704  std   0.0062    121.04 GFLOP/s    242.18 GB/s
+v3  kernels_kt     median    9.5022 ms  min    9.4884  max    9.5191  std   0.0095    123.01 GFLOP/s    246.13 GB/s
+v4  kernels_p16    median    9.6352 ms  min    9.6253  max   10.1345  std   0.1116    121.31 GFLOP/s    242.73 GB/s
+v5  fused_s16      median    9.0490 ms  min    9.0440  max    9.0573  std   0.0036    129.17 GFLOP/s    258.46 GB/s
+v5p fused_p16_s16  median    9.1391 ms  min    9.1095  max    9.1494  std   0.0116    127.90 GFLOP/s    255.91 GB/s
+v5  e2e_pinned     median  169.0470 ms  min  169.0279  max  169.0982  std   0.0200      6.91 GFLOP/s     25.41 GB/s
+speedup v3 vs v1: 1.63x  v3 vs v2: 1.00x  v4 vs v3: 0.99x
+speedup v3 vs v2 (both pretransposed K): 1.02x
+speedup v5 vs v1: 1.71x  v5 vs v2: 1.05x  v5 vs v3: 1.05x  v5p vs v1: 1.70x  v5p vs v4: 1.05x
+speedup vs cpu: v5 kernel 55.10x  v5 e2e pinned 2.95x
+v5 theoretical occupancy 100%  arithmetic intensity 0.500 FLOP/byte

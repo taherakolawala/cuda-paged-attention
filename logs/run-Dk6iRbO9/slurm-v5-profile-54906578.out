@@ -1,0 +1,85 @@
+make: 'bench_v5' is up to date.
+NVIDIA L4, 580.178.04
+Build cuda_12.9.r12.9/compiler.36037853_0
+==PROF== Connected to process 3495789 (/blue/eel4930/kartikkathuria/cuda-paged-attention/bench_v5)
+==PROF== Profiling "transpose_k": 0%....50%....100% - 9 passes
+==PROF== Profiling "scaled_dot_product_naive": 0%....50%....100% - 9 passes
+==PROF== Profiling "softmax_naive": 0%....50%....100% - 9 passes
+==PROF== Profiling "weighted_sum_naive": 0%....50%....100% - 9 passes
+==PROF== Profiling "scaled_dot_product_warp": 0%....50%....100% - 9 passes
+==PROF== Profiling "softmax_block": 0%....50%....100% - 9 passes
+==PROF== Profiling "weighted_sum_naive": 0%....50%....100% - 9 passes
+==PROF== Profiling "scaled_dot_product_kt": 0%....50%....100% - 9 passes
+==PROF== Profiling "softmax_block": 0%....50%....100% - 9 passes
+==PROF== Profiling "weighted_sum_naive": 0%....50%....100% - 9 passes
+==PROF== Profiling "scaled_dot_product_coarsened": 0%....50%....100% - 9 passes
+==PROF== Profiling "softmax_block": 0%....50%....100% - 9 passes
+==PROF== Profiling "weighted_sum_naive": 0%....50%....100% - 9 passes
+==PROF== Profiling "scaled_dot_product_paged": 0%....50%....100% - 9 passes
+==PROF== Profiling "softmax_block": 0%....50%....100% - 9 passes
+==PROF== Profiling "weighted_sum_paged": 0%....50%....100% - 9 passes
+==PROF== Profiling "fused_attention": 0%....50%....100% - 9 passes
+==PROF== Profiling "combine_splits": 0%....50%....100% - 9 passes
+==PROF== Profiling "fused_attention_paged": 0%....50%....100% - 9 passes
+==PROF== Profiling "combine_splits": 0%....50%....100% - 9 passes
+==PROF== Profiling "scaled_dot_product_naive": 0%....50%....100% - 9 passes
+==PROF== Profiling "softmax_naive": 0%....50%....100% - 9 passes
+==PROF== Profiling "weighted_sum_naive": 0%....50%....100% - 9 passes
+==PROF== Profiling "scaled_dot_product_warp": 0%....50%....100% - 9 passes
+==PROF== Profiling "softmax_block": 0%....50%....100% - 9 passes
+==PROF== Profiling "weighted_sum_naive": 0%....50%....100% - 9 passes
+==PROF== Profiling "scaled_dot_product_kt": 0%....50%....100% - 9 passes
+==PROF== Profiling "softmax_block": 0%....50%....100% - 9 passes
+==PROF== Profiling "weighted_sum_naive": 0%....50%....100% - 9 passes
+==PROF== Profiling "scaled_dot_product_coarsened": 0%....50%....100% - 9 passes
+==PROF== Profiling "softmax_block": 0%....50%....100% - 9 passes
+==PROF== Profiling "weighted_sum_naive": 0%....50%....100% - 9 passes
+==PROF== Profiling "scaled_dot_product_paged": 0%....50%....100% - 9 passes
+==PROF== Profiling "softmax_block": 0%....50%....100% - 9 passes
+==PROF== Profiling "weighted_sum_paged": 0%....50%....100% - 9 passes
+==PROF== Profiling "fused_attention": 0%....50%....100% - 9 passes
+==PROF== Profiling "combine_splits": 0%....50%....100% - 9 passes
+==PROF== Profiling "fused_attention_paged": 0%....50%....100% - 9 passes
+==PROF== Profiling "combine_splits": 0%....50%....100% - 9 passes
+==PROF== Profiling "fused_attention": 0%....50%....100% - 9 passes
+==PROF== Profiling "combine_splits": 0%....50%....100% - 9 passes
+NVIDIA L4  runtime 12.9  driver 13.2  SMs=58  threads/SM=1536  regs/SM=65536  smem/SM=100 KB  blocks/SM=24
+B=16 H=32 L_max=1000 D=128 seed=1 P=16 splits=3 tokens=6554 reps=1 warmup=0 rel_l2 v1=2.809e-07 v2=2.197e-07 v2_kt=2.291e-07 v3=2.291e-07 v4=2.291e-07 v5=2.420e-07 v5p=2.433e-07 PASS
+v0  cpu_ref        median   37.5384 ms  min   37.5384  max   37.5384  std   0.0000      2.86 GFLOP/s      5.74 GB/s
+v1  kernels        median 1069.7852 ms  min 1069.7852  max 1069.7852  std   0.0000      0.10 GFLOP/s      0.20 GB/s
+v2  kernels        median 1114.7766 ms  min 1114.7766  max 1114.7766  std   0.0000      0.10 GFLOP/s      0.19 GB/s
+v2  kernels_kt     median 1059.7786 ms  min 1059.7786  max 1059.7786  std   0.0000      0.10 GFLOP/s      0.20 GB/s
+v3  kernels_kt     median 1067.9900 ms  min 1067.9900  max 1067.9900  std   0.0000      0.10 GFLOP/s      0.20 GB/s
+v4  kernels_p16    median 1072.1638 ms  min 1072.1638  max 1072.1638  std   0.0000      0.10 GFLOP/s      0.20 GB/s
+v5  fused_s3       median  745.0419 ms  min  745.0419  max  745.0419  std   0.0000      0.14 GFLOP/s      0.29 GB/s
+v5p fused_p16_s3   median  765.2679 ms  min  765.2679  max  765.2679  std   0.0000      0.14 GFLOP/s      0.28 GB/s
+v5  e2e_pinned     median  764.5259 ms  min  764.5259  max  764.5259  std   0.0000      0.14 GFLOP/s      0.69 GB/s
+speedup v3 vs v1: 1.00x  v3 vs v2: 1.04x  v4 vs v3: 1.00x
+speedup v3 vs v2 (both pretransposed K): 0.99x
+speedup v5 vs v1: 1.44x  v5 vs v2: 1.50x  v5 vs v3: 1.43x  v5p vs v1: 1.40x  v5p vs v4: 1.40x
+speedup vs cpu: v5 kernel 0.05x  v5 e2e pinned 0.05x
+v5 theoretical occupancy 100%  arithmetic intensity 0.499 FLOP/byte
+==PROF== Disconnected from process 3495789
+==PROF== Report: /blue/eel4930/kartikkathuria/cuda-paged-attention/logs/run-Dk6iRbO9/v5_profile.ncu-rep
+Traceback (most recent call last):
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1176, in exec_module
+  File "<frozen site>", line 635, in <module>
+  File "<frozen site>", line 621, in main
+  File "<frozen site>", line 364, in addusersitepackages
+  File "<frozen site>", line 247, in addsitedir
+  File "<frozen site>", line 190, in addpackage
+LookupError: unknown encoding: utf-8-sig
+Traceback (most recent call last):
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1176, in exec_module
+  File "<frozen site>", line 635, in <module>
+  File "<frozen site>", line 621, in main
+  File "<frozen site>", line 364, in addusersitepackages
+  File "<frozen site>", line 247, in addsitedir
+  File "<frozen site>", line 190, in addpackage
+LookupError: unknown encoding: utf-8-sig

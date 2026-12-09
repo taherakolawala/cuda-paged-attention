@@ -22,6 +22,9 @@ bench_v4: bench/bench_v4.cu src/v1_naive.cu src/v2_coalesced.cu src/v3_coarsened
 bench_v5: bench/bench_v5.cu src/v1_naive.cu src/v2_coalesced.cu src/v3_coarsened.cu src/v4_paged_attn.cu src/v5_fused.cu src/paged_cache.cpp $(COMMON) $(HDRS)
 	$(NVCC) $(FLAGS) $(filter %.cu %.cpp,$^) -o $@
 
+bench_v6: bench/bench_v6.cu src/v6_multi_gpu.cu src/v5_fused.cu src/paged_cache.cpp $(COMMON) $(HDRS)
+	$(NVCC) $(FLAGS) $(filter %.cu %.cpp,$^) -o $@
+
 bandwidth: bench/bandwidth.cu src/timing.cu $(HDRS)
 	$(NVCC) $(FLAGS) $(filter %.cu %.cpp,$^) -o $@
 
@@ -33,6 +36,6 @@ regs:
 	$(NVCC) $(FLAGS) -Xptxas -v -c src/v5_fused.cu -o /dev/null
 
 clean:
-	rm -f $(BINS)
+	rm -f $(BINS) bench_v6
 
 .PHONY: all regs clean

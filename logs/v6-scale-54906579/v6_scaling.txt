@@ -1,0 +1,32 @@
+NVIDIA L4, 580.178.04
+NVIDIA L4, 580.178.04
+Build cuda_12.9.r12.9/compiler.36037853_0
+make: 'bench_v6' is up to date.
+GPU 0: NVIDIA L4
+GPU 1: NVIDIA L4
+B=3 H=4 L_max=37 D=65 seed=1 P=8 splits=2 tokens=73 reps=20 warmup=5
+GPU 0: requests [0, 3), B=3 tokens=73 pages=10
+gpus=1 rel_l2=1.099e-07 tolerance=1e-4 PASS
+gpus=1 kernel_ms=0.0139 min=0.0137 max=0.0147 speedup=1.0000x efficiency=100.00%
+gpus=1 e2e_ms=0.0522 min=0.0519 max=0.0532 speedup=1.0000x efficiency=100.00%
+gpus=1 communication_share=73.11% h2d_mean_ms=0.0324 d2h_mean_ms=0.0058
+GPU 0: requests [0, 1), B=1 tokens=37 pages=5
+GPU 1: requests [1, 3), B=2 tokens=36 pages=5
+gpus=2 rel_l2=1.099e-07 tolerance=1e-4 PASS
+gpus=2 kernel_ms=0.0172 min=0.0169 max=0.0176 speedup=0.8100x efficiency=40.50%
+gpus=2 e2e_ms=0.0888 min=0.0864 max=0.0938 speedup=0.5885x efficiency=29.42%
+gpus=2 communication_share=80.47% h2d_mean_ms=0.0597 d2h_mean_ms=0.0119
+GPU 0: NVIDIA L4
+GPU 1: NVIDIA L4
+B=16 H=32 L_max=2048 D=128 seed=1 P=16 splits=2 tokens=17346 reps=20 warmup=5
+GPU 0: requests [0, 16), B=16 tokens=17346 pages=1090
+gpus=1 rel_l2=4.670e-07 tolerance=1e-4 PASS
+gpus=1 kernel_ms=2.1985 min=2.1951 max=2.2071 speedup=1.0000x efficiency=100.00%
+gpus=1 e2e_ms=28.4407 min=28.0556 max=29.8894 speedup=1.0000x efficiency=100.00%
+gpus=1 communication_share=92.33% h2d_mean_ms=26.4412 d2h_mean_ms=0.0346
+GPU 0: requests [0, 8), B=8 tokens=10398 pages=652
+GPU 1: requests [8, 16), B=8 tokens=6948 pages=438
+gpus=2 rel_l2=4.670e-07 tolerance=1e-4 PASS
+gpus=2 kernel_ms=1.3187 min=1.3159 max=1.3226 speedup=1.6672x efficiency=83.36%
+gpus=2 e2e_ms=27.6926 min=27.1894 max=29.1338 speedup=1.0270x efficiency=51.35%
+gpus=2 communication_share=95.30% h2d_mean_ms=26.4626 d2h_mean_ms=0.0435

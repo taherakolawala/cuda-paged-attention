@@ -7,3 +7,6 @@ bandwidth
 *.o
 *.ncu-rep
 bench_v5
+
+project_details.pdf
+bench_v6

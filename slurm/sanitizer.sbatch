@@ -8,13 +8,19 @@
 #SBATCH --time=00:30:00
 #SBATCH --output=logs/slurm-%x-%j.out
 
-source "$SLURM_SUBMIT_DIR/slurm/env.sh"
-log=logs/v5_sanitizer.txt
+source "$SLURM_SUBMIT_DIR/slurm/env.sh" "$@"
+log="$run_dir/v5_sanitizer.txt"
 : > "$log"
 
+status=0
 for splits in 1 2; do
   for tool in memcheck racecheck initcheck synccheck; do
     echo "== compute-sanitizer $tool splits=$splits" | tee -a "$log"
-    compute-sanitizer --tool "$tool" ./bench_v5 3 4 37 65 1 8 1 0 - "$splits" 2>&1 | tail -2 | tee -a "$log" || true
+    if ! compute-sanitizer --error-exitcode 1 --tool "$tool" \
+        ./bench_v5 3 4 37 65 1 8 1 0 - "$splits" >> "$log" 2>&1; then
+      echo "Compute Sanitizer or benchmark failed. See $log." | tee -a "$log"
+      status=1
+    fi
   done
 done
+exit "$status"
